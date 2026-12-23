@@ -36,7 +36,7 @@
     {
       "name": "Facial reader emulator",
       "item": "ender_eye",
-      "text": "Test Control iD reader integrations in CI, without hardware. Open source, runs in Docker.",
+      "text": "Test Control iD integrations in CI without the device. Open source, runs in Docker.",
       "link": "https://github.com/victor-lis-bronzo/controlid-facial-emulator"
     },
     {
@@ -98,7 +98,7 @@
       "- Waywize, Australia (Oct to Dec 2026): remote contract, in English, with Python/FastAPI and React.",
       "- Freelance developer (Sep 2023 to Mar 2025).",
       "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; also Python, React and Next.js.",
-      "- Projects: facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), a Prisma testing tool on npm (npmjs.com/package/prisma-true-rollback-cli).",
+      "- Projects: facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), a CLI that rolls back Prisma migrations (npmjs.com/package/prisma-true-rollback-cli).",
       "- Education: Systems Analysis and Development at IFSP (degree in progress, expected 2027); technical diploma (vocational) in Systems Development from Etec.",
       "",
       "LinkedIn: https://www.linkedin.com/in/victor-lis-bronzo/",
