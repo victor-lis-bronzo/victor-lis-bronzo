@@ -146,31 +146,75 @@ async function askAi(): Promise<string> {
   return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`)}${buttons.join('')}\n\n${details('Usa outra IA? Copie a pergunta', `\`\`\`text\n${prompt}\n\`\`\``)}`;
 }
 
+/** An album that opens, turns its pages and closes by itself: an animated SVG, since a README runs no scripts. */
 async function events(): Promise<string> {
-  const planks = await texture('block/spruce_planks');
-  const [W, H] = [105, 90];
-  const wall = (w: number, h: number, dx: number, dy: number) => new Canvas(w, h).tile(planks, dx, dy).rect(0, 0, w, h, '#00000030');
   const all = profile.events as { name: string; photo: string; link: string; crop?: string }[];
+  const [W, H] = [204, 178]; // one cover; the open book is two of them wide
+  const SPINE = WIDTH / 2;
+  const TOP = 6;
+  const [OPEN, STAY, TURN, CLOSED] = [1.6, 3.2, 0.7, 1.2]; // seconds
 
-  // The title takes whatever the frames leave over in the first row, so the wall is always a full rectangle.
-  const span = 4 - (all.length % 4);
-  const w = span * W;
-  const title = wall(w, H, 0, 0).rect(6, 6, w - 10, 66, '#00000050').rect(4, 4, w - 10, 66, '#3e2a12').draw(new Canvas(w - 14, 62).tile(await texture('block/oak_planks')), 6, 6);
-  const lines = wrap('A jornada além do código', w - 22);
-  title.centered('Eventos', w / 2 - 1, 30 - lines.length * 5, '#1b1206', '', 2);
-  lines.forEach((line, i) => title.centered(line, w / 2 - 1, 52 - lines.length * 5 + i * 11, '#1b1206'));
-  await save('events-title.png', await title.png());
+  const leather = () => new Canvas(W, H).rect(0, 0, W, H, '#2a1208').rect(2, 2, W - 4, H - 4, '#5a2d16').rect(2, 2, W - 4, 2, '#7d4424').rect(2, H - 4, W - 4, 2, '#3d1c0c');
+  /** A sheet of paper; the covers' inner sides carry one too, with the leather showing around it. */
+  const paper = (left: boolean, cover: boolean) => {
+    const c = cover ? leather() : new Canvas(W, H);
+    const x = left ? 6 : 0;
+    c.rect(x, 6, W - 6, H - 12, '#fdf6e3').rect(left ? x : W - 8, 6, 2, H - 12, '#d8c79c');
+    ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(left ? W - 3 - k * 3 : k * 3, 6, 3, H - 12, shade));
+    return c;
+  };
+  const sheet = async (index: number, cover: boolean): Promise<Buffer> => {
+    const left = index % 2 === 0;
+    const c = paper(left, cover);
+    const event = all[index];
+    if (!event) return sharp(await c.png()).webp({ quality: 84 }).toBuffer();
+    const x = left ? 14 : 16;
+    c.rect(x, 26, 174, 118, '#cdbb90').rect(x + 2, 28, 170, 114, '#ffffff');
+    for (const [a, b] of [[x - 2, 24], [x + 168, 24], [x - 2, 138], [x + 168, 138]] as const) c.rect(a, b, 8, 8, '#7a4a26');
+    const count = `Página ${index + 1} de ${all.length}`;
+    c.text(count, x + 174 - textWidth(count), 13, '#8d7a50');
+    c.centered(fits(event.name, 174, 'an album page'), x + 87, 152, '#1c1208');
+    const photo = await sharp(await readFile(path(`profile/events/${event.photo}`))).rotate().resize(162 * SCALE, 106 * SCALE, { position: event.crop ?? 'centre' }).toBuffer();
+    return sharp(await c.png()).composite([{ input: photo, left: (x + 6) * SCALE, top: 32 * SCALE }]).webp({ quality: 80 }).toBuffer();
+  };
+  const front = leather().rect(10, 10, W - 20, 1, '#c99a3c').rect(10, H - 11, W - 20, 1, '#c99a3c').rect(10, 10, 1, H - 20, '#c99a3c').rect(W - 11, 10, 1, H - 20, '#c99a3c').rect(0, 0, 8, H, '#3d1c0c');
+  front.centered('Eventos', W / 2 + 3, 40, '#ffd970', '#2a1208', 3).centered('A jornada além do código', W / 2 + 3, 72, '#f0dcb0', '#2a1208');
+  const item = await texture('item/writable_book');
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const i = (y * 16 + x) * 4;
+    const hex = [...item.data.subarray(i, i + 4)].map((v) => v.toString(16).padStart(2, '0')).join('');
+    front.rect(W / 2 - 21 + x * 3, 98 + y * 3, 3, 3, `#${hex}`);
+  }
+  const back = leather().rect(W - 8, 0, 8, H, '#3d1c0c');
 
-  const tiles = await Promise.all(all.map(async (event, i) => {
-    const cell = i + span;
-    const c = wall(W, H, (cell % 4) * W, Math.floor(cell / 4) * H).rect(6, 6, 95, 66, '#00000050').rect(4, 4, 95, 66, '#3b2710').rect(5, 5, 93, 64, '#b58a4f').rect(8, 8, 87, 58, '#3b2710');
-    c.text(fits(event.name, 97, 'an event frame'), 5, 75, '#ffffff', '#2a1c0c');
-    const photo = await sharp(await readFile(path(`profile/events/${event.photo}`))).rotate().resize(85 * SCALE, 56 * SCALE, { position: event.crop ?? 'centre' }).toBuffer();
-    const file = `event-${event.photo.replace(/\.\w+$/, '')}.webp`;
-    await save(file, await sharp(await c.png()).composite([{ input: photo, left: 9 * SCALE, top: 9 * SCALE }]).webp({ quality: 86 }).toBuffer());
-    return link(event.link, image(file, `Evento: ${event.name}`, '25%'));
-  }));
-  return `${image('events-title.png', 'Eventos: a jornada além do código', `${span * 25}%`)}${tiles.join('')}`;
+  // Each leaf has a side seen on the right and, once turned, a side seen on the left.
+  const leaves = Math.ceil(all.length / 2) + 1;
+  const total = OPEN + (leaves - 1) * STAY + leaves * TURN + CLOSED;
+  const at = (seconds: number) => `${((seconds / total) * 100).toFixed(3)}%`;
+  const turn = (leaf: number) => OPEN + leaf * (STAY + TURN);
+  const embed = (data: Buffer, x: number, type: string, attributes: string) => `<image x="${x}" y="${TOP}" width="${W}" height="${H}" ${attributes} href="data:image/${type};base64,${data.toString('base64')}"/>`;
+  let css = '';
+  const rights: string[] = [];
+  const lefts: string[] = [];
+  for (let leaf = 0; leaf < leaves; leaf++) {
+    const [start, middle, end] = [turn(leaf), turn(leaf) + TURN / 2, turn(leaf) + TURN];
+    // steps() keeps the turn as choppy as the game's own animations.
+    css += `@keyframes r${leaf}{0%,${at(start)}{transform:scaleX(1);animation-timing-function:steps(6)}${at(middle)},100%{transform:scaleX(0)}}@keyframes l${leaf}{0%,${at(middle)}{transform:scaleX(0);animation-timing-function:steps(6)}${at(end)},100%{transform:scaleX(1)}}`;
+    const last = leaf === leaves - 1;
+    const right = leaf === 0 ? embed(await front.png(), SPINE, 'png', '') : embed(await sheet(leaf * 2 - 1, last), SPINE, 'webp', '');
+    const left = last ? embed(await back.png(), SPINE - W, 'png', '') : embed(await sheet(leaf * 2, leaf === 0), SPINE - W, 'webp', '');
+    // Without animation the book rests open on its first two pages.
+    rights.unshift(`<g class="s" style="transform:scaleX(${leaf ? 1 : 0});animation-name:r${leaf}">${right}</g>`);
+    lefts.push(`<g class="s" style="transform:scaleX(${leaf ? 0 : 1});animation-name:l${leaf}">${left}</g>`);
+  }
+  // Closed, the book sits in the middle; front and back meet at the same spot, so the loop has no jump.
+  const [first, final] = [turn(0), turn(leaves - 1)];
+  css += `@keyframes slide{0%,${at(first)}{transform:translateX(${-W / 2}px);animation-timing-function:steps(12)}${at(first + TURN)},${at(final)}{transform:none;animation-timing-function:steps(12)}${at(final + TURN)},100%{transform:translateX(${W / 2}px)}}`;
+  await save('album.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * 2}" height="${(H + TOP * 2) * 2}" viewBox="0 0 ${WIDTH} ${H + TOP * 2}">
+<style>.s{transform-origin:${SPINE}px 0;animation:${total.toFixed(2)}s linear infinite}.book{animation:slide ${total.toFixed(2)}s linear infinite}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g class="book">${rights.join('')}${lefts.join('')}</g></svg>\n`);
+  const list = all.map((event) => `- [${event.name}](${event.link})`).join('\n');
+  return `${image('album.svg', `Álbum de eventos: ${all.map((event) => event.name).join(', ')}`)}\n\n${details('Abrir o post de cada evento', list)}`;
 }
 
 async function contacts(): Promise<string> {

@@ -61,7 +61,27 @@ Responda em 3 tópicos: experiência, stack e projetos, pontos fortes.
 
 <br>
 
-<div align="center"><img src="./assets/minecraft/events-title.png" width="50%" align="top" alt="Eventos: a jornada além do código"><a href="https://www.linkedin.com/in/victor-lis-bronzo"><img src="./assets/minecraft/event-dev-fest-sjc.webp" width="25%" align="top" alt="Evento: Dev Fest SJC"></a><a href="https://www.linkedin.com/in/victor-lis-bronzo"><img src="./assets/minecraft/event-dev-fest-sp.webp" width="25%" align="top" alt="Evento: Dev Fest SP"></a><a href="https://www.linkedin.com/in/victor-lis-bronzo"><img src="./assets/minecraft/event-aws-linux-tips.webp" width="25%" align="top" alt="Evento: AWS + Linux Tips"></a><a href="https://lnkd.in/p/dJuAsDbt"><img src="./assets/minecraft/event-aws-community-day.webp" width="25%" align="top" alt="Evento: AWS Community Day"></a><a href="https://lnkd.in/p/dNwRtWiX"><img src="./assets/minecraft/event-code-with-pijamas.webp" width="25%" align="top" alt="Evento: Code w/ Pijamas"></a><a href="https://lnkd.in/p/dyHk-zvH"><img src="./assets/minecraft/event-gdg-sp.webp" width="25%" align="top" alt="Evento: GDG SP"></a><a href="https://lnkd.in/p/dXUW9_Mi"><img src="./assets/minecraft/event-gdg-americana.webp" width="25%" align="top" alt="Evento: GDG Americana"></a><a href="https://lnkd.in/p/d4QzXK8h"><img src="./assets/minecraft/event-sql-saturday.webp" width="25%" align="top" alt="Evento: SQL Saturday"></a><a href="https://lnkd.in/p/dUGCgSdx"><img src="./assets/minecraft/event-dev-na-gringa.webp" width="25%" align="top" alt="Evento: Dev na Gringa"></a><a href="https://lnkd.in/p/dfesv4JN"><img src="./assets/minecraft/event-aws-summit.webp" width="25%" align="top" alt="Evento: AWS Summit"></a><a href="https://lnkd.in/p/dP3v6vdF"><img src="./assets/minecraft/event-interif-s.webp" width="25%" align="top" alt="Evento: InterIF's"></a><a href="https://lnkd.in/p/dRHXhhSQ"><img src="./assets/minecraft/event-startup-day.webp" width="25%" align="top" alt="Evento: Startup Day"></a><a href="https://lnkd.in/p/drWrYbKS"><img src="./assets/minecraft/event-sql-saturday-2.webp" width="25%" align="top" alt="Evento: SQL Saturday"></a><a href="https://lnkd.in/p/dbXhgxfu"><img src="./assets/minecraft/event-tcc-nota-maxima.webp" width="25%" align="top" alt="Evento: TCC nota máxima"></a></div>
+<div align="center"><img src="./assets/minecraft/album.svg" width="100%" align="top" alt="Álbum de eventos: Dev Fest SJC, Dev Fest SP, AWS + Linux Tips, AWS Community Day, Code w/ Pijamas, GDG SP, GDG Americana, SQL Saturday, Dev na Gringa, AWS Summit, InterIF's, Startup Day, SQL Saturday, TCC nota máxima"></div>
+
+<details>
+<summary>Abrir o post de cada evento</summary>
+
+- [Dev Fest SJC](https://www.linkedin.com/in/victor-lis-bronzo)
+- [Dev Fest SP](https://www.linkedin.com/in/victor-lis-bronzo)
+- [AWS + Linux Tips](https://www.linkedin.com/in/victor-lis-bronzo)
+- [AWS Community Day](https://lnkd.in/p/dJuAsDbt)
+- [Code w/ Pijamas](https://lnkd.in/p/dNwRtWiX)
+- [GDG SP](https://lnkd.in/p/dyHk-zvH)
+- [GDG Americana](https://lnkd.in/p/dXUW9_Mi)
+- [SQL Saturday](https://lnkd.in/p/d4QzXK8h)
+- [Dev na Gringa](https://lnkd.in/p/dUGCgSdx)
+- [AWS Summit](https://lnkd.in/p/dfesv4JN)
+- [InterIF's](https://lnkd.in/p/dP3v6vdF)
+- [Startup Day](https://lnkd.in/p/dRHXhhSQ)
+- [SQL Saturday](https://lnkd.in/p/drWrYbKS)
+- [TCC nota máxima](https://lnkd.in/p/dbXhgxfu)
+
+</details>
 
 <br>
 
