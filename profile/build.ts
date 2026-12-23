@@ -6,6 +6,7 @@ import { Canvas, SCALE, load, loadFont, textWidth, texture, wrap, type Picture }
 const root = new URL('../', import.meta.url);
 const path = (name: string) => new URL(name, root);
 const profile = JSON.parse(await readFile(path('profile/profile.json'), 'utf8'));
+const user = 'victor-lis-bronzo';
 const OUT = 'assets/minecraft';
 const WIDTH = 420; // every full row; tiles divide it exactly: 210, 140, 105
 
@@ -73,23 +74,31 @@ ${await embed(sky, '')}${stars}<g class="clouds">${clouds}</g>${await embed(land
   return image('header.svg', `${profile.name}, ${profile.role}. ${profile.tagline}. ${profile.splash}`);
 }
 
-/** The introduction leads its row; the commit-craft card, which is 204x86, follows it scaled down to the same height. */
-const ROW = { height: 64, gap: 8 };
-const CARD_WIDTH = (ROW.height * 204) / 86;
-const share = (pixels: number) => `${((pixels / WIDTH) * 100).toFixed(3)}%`;
+/** Rounded down, so a row never adds up to more than 100% and wraps. */
+const share = (pixels: number) => `${Math.floor((pixels / WIDTH) * 100_000) / 1000}%`;
 
+/** An open book in the album's style: a photo with a greeting, then what he does. */
 async function about(): Promise<string> {
-  const { title, text } = profile.about as { title: string; text: string };
-  const [w, h] = [Math.floor(WIDTH - CARD_WIDTH), ROW.height];
-  const page = w - ROW.gap;
-  const lines = wrap(text, page - 26);
-  if (lines.length > 3) throw new Error(`about.text needs ${lines.length} lines and only 3 fit. Shorten it in profile.json.`);
-  const c = new Canvas(w, h).rect(0, 0, page, h, '#2a1208').rect(2, 2, page - 4, h - 4, '#5a2d16').rect(5, 5, page - 10, h - 10, '#fdf6e3');
-  ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(5 + k, 5, 1, h - 10, shade));
-  c.text(title, 14, 11, '#7a2a1a');
-  lines.forEach((line, k) => c.text(line, 14, 25 + k * 11, '#1c1208'));
-  await save('about.png', await c.png());
-  return image('about.png', `${title}: ${text}`, share(w));
+  const { photo, pages } = profile.about as { photo: string; pages: [Page, Page] };
+  type Page = { title: string; text: string };
+  const PHOTO = 72;
+  const [LEFT, RIGHT] = [{ x: 14 + PHOTO + 14, width: 96 }, { x: 226, width: 178 }];
+  const [hello, work] = [wrap(pages[0].text, LEFT.width), wrap(pages[1].text, RIGHT.width)];
+  const rows = Math.max(hello.length, work.length);
+  if (rows > 6) throw new Error(`about.pages needs ${rows} lines and only 6 fit. Shorten it in profile.json.`);
+  const H = 104;
+  const c = new Canvas(WIDTH, H).rect(0, 0, WIDTH, H, '#2a1208').rect(2, 2, WIDTH - 4, H - 4, '#5a2d16').rect(2, 2, WIDTH - 4, 2, '#7d4424').rect(2, H - 4, WIDTH - 4, 2, '#3d1c0c').rect(6, 6, WIDTH - 12, H - 12, '#fdf6e3');
+  ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(207 - k * 3, 6, 3, H - 12, shade).rect(210 + k * 3, 6, 3, H - 12, shade));
+  const [px, py] = [14, 16];
+  c.rect(px, py, PHOTO, PHOTO, '#cdbb90').rect(px + 2, py + 2, PHOTO - 4, PHOTO - 4, '#ffffff');
+  for (const [x, y] of [[px - 2, py - 2], [px + PHOTO - 5, py - 2], [px - 2, py + PHOTO - 5], [px + PHOTO - 5, py + PHOTO - 5]] as const) c.rect(x, y, 7, 7, '#7a4a26');
+  ([[pages[0], hello, LEFT.x], [pages[1], work, RIGHT.x]] as const).forEach(([page, lines, x]) => {
+    c.text(page.title, x, 16, '#7a2a1a');
+    lines.forEach((line, k) => c.text(line, x, 31 + k * 11, '#1c1208'));
+  });
+  const face = await sharp(await readFile(path(`profile/${photo}`))).resize((PHOTO - 10) * SCALE, (PHOTO - 10) * SCALE).toBuffer();
+  await save('about.webp', await sharp(await c.png()).composite([{ input: face, left: (px + 5) * SCALE, top: (py + 5) * SCALE }]).webp({ quality: 92 }).toBuffer());
+  return image('about.webp', pages.map((page) => `${page.title}: ${page.text}`).join(' '));
 }
 
 async function trajectory(): Promise<string> {
@@ -128,15 +137,20 @@ const prompt = profile.ai.prompt.join('\n');
 /** The ground under the contact signs: a label and one button per AI, in a single row. */
 async function askAi(): Promise<string> {
   const dirt = await texture('block/dirt');
-  const [H, LABEL] = [28, 120];
-  const ground = (w: number, dx: number) => new Canvas(w, H).tile(dirt, dx, 0).rect(0, 0, w, H, '#00000090');
-  await save('ai-title.png', await ground(LABEL, 0).text(fits('Pergunte a uma IA', LABEL - 12, 'the label'), 10, 10, '#ffffff', '#2a2a2a').png());
+  const grass = await texture('block/grass_block_side');
+  const [H, LABEL] = [44, 120];
+  const ground = (w: number, dx: number) => {
+    const c = new Canvas(w, H).tile(dirt, dx, 0).rect(0, 16, w, H - 16, '#00000090');
+    for (let x = -(dx % 16); x < w; x += 16) c.draw(grass, x, 0);
+    return c;
+  };
+  await save('ai-title.png', await ground(LABEL, 0).text(fits('Pergunte a uma IA', LABEL - 12, 'the label'), 10, 26, '#ffffff', '#2a2a2a').png());
   const services = profile.ai.services as [string, string][];
   const w = (WIDTH - LABEL) / services.length;
   const buttons = await Promise.all(services.map(async ([name, url], i) => {
     const c = ground(w, LABEL + i * w);
-    c.rect(2, 4, w - 6, 20, '#000000').rect(3, 5, w - 8, 18, '#6f6f6f').rect(3, 5, w - 8, 1, '#a8a8a8').rect(3, 5, 1, 18, '#a8a8a8').rect(3, 21, w - 8, 2, '#4b4b4b');
-    c.centered(fits(name, w - 14, 'a button'), w / 2 - 1, 10, '#ffffff', '#3f3f3f');
+    c.rect(2, 20, w - 6, 20, '#000000').rect(3, 21, w - 8, 18, '#6f6f6f').rect(3, 21, w - 8, 1, '#a8a8a8').rect(3, 21, 1, 18, '#a8a8a8').rect(3, 37, w - 8, 2, '#4b4b4b');
+    c.centered(fits(name, w - 14, 'a button'), w / 2 - 1, 26, '#ffffff', '#3f3f3f');
     const file = `ai-${name.toLowerCase()}.png`;
     await save(file, await c.png());
     return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Perguntar ao ${name}`, share(w)));
@@ -214,18 +228,25 @@ async function events(): Promise<string> {
   return image('album.svg', `Álbum de eventos: ${all.map((event) => event.name).join(', ')}`);
 }
 
+/** The commit-craft card is 204x86. At half size its pixels stay sharp and it stands on the grass between the signs. */
+const CARD = { width: 102, height: 43 };
+
 async function contacts(): Promise<string> {
-  const [planks, grass] = [await texture('block/oak_planks'), await texture('block/grass_block_side')];
-  const signs = await Promise.all((profile.contacts as { title: string; text: string; link: string }[]).map(async (sign, i) => {
-    const c = new Canvas(140, 48);
-    c.rect(65, 24, 10, 10, '#3e2a12').rect(66, 24, 8, 10, '#8f7243');
-    c.rect(2, 0, 136, 26, '#3e2a12').draw(new Canvas(132, 22).tile(planks), 4, 2);
-    c.centered(sign.title, 70, 6, '#1b1206', '', textWidth(sign.title) * 2 <= 128 ? 2 : 1);
-    for (let x = -((i * 140) % 16); x < 140; x += 16) c.draw(grass, x, 32);
+  const planks = await texture('block/oak_planks');
+  const contacts = profile.contacts as { title: string; text: string; link: string }[];
+  const w = Math.floor((WIDTH - CARD.width) / contacts.length);
+  const signs = await Promise.all(contacts.map(async (sign, i) => {
+    const c = new Canvas(w, CARD.height);
+    const middle = Math.floor(w / 2);
+    c.rect(middle - 5, 32, 10, 11, '#3e2a12').rect(middle - 4, 32, 8, 11, '#8f7243');
+    c.rect(8, 6, w - 16, 28, '#3e2a12').draw(new Canvas(w - 20, 24).tile(planks), 10, 8);
+    c.centered(sign.title, middle, 13, '#1b1206', '', textWidth(sign.title) * 2 <= w - 24 ? 2 : 1);
     const file = `contact-${i + 1}.png`;
     await save(file, await c.png());
-    return link(sign.link, image(file, `${sign.title}: ${sign.text}`, '33.333%'));
+    return link(sign.link, image(file, `${sign.title}: ${sign.text}`, share(w)));
   }));
+    const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
+  signs.splice(Math.ceil(signs.length / 2), 0, card);
   return signs.join('');
 }
 
@@ -245,9 +266,7 @@ function more(): string {
   ].join('\n\n'));
 }
 
-const user = 'victor-lis-bronzo';
-const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD_WIDTH)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
-const blocks = [await header(), (await about()) + card, await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
+const blocks = [await header(), await about(), await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
 const readme = [
   '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
   ...blocks.map((html) => `<div align="center">${html}</div>`),
