@@ -6,8 +6,11 @@ import { Canvas, load, loadFont, textWidth, texture } from './canvas.ts';
 if (!process.argv[2]) throw new Error('Say where to save: npm run linkedin -- <folder>');
 const out = resolve(process.argv[2]);
 const [W, H] = [396, 99];
-/** What LinkedIn's round photo covers on a computer, in canvas pixels. Nothing important goes here. */
-const PHOTO = { right: 90, top: 58 };
+/**
+ * LinkedIn's round photo with its white border, in canvas pixels. Measured on the owner's profile at two window sizes.
+ * Another layout shows it smaller and lower (48, 96.5, radius 36), and phones show it larger.
+ */
+const PHOTO = { x: 51.8, y: 90.8, radius: 39.8 };
 const icon = (name: string) => load(new URL(`icons/${name}.png`, import.meta.url).pathname);
 
 await loadFont();
@@ -46,9 +49,18 @@ async function wall(): Promise<Canvas> {
   const amethyst = await texture('block/amethyst_block');
   for (let y = 0; y < H; y += 16) c.draw(amethyst, 0, y);
   c.rect(16, 0, 2, H, '#000000');
-  // On a phone the photo reaches higher, so the stack ends above the middle.
-  c.text('TECH STACK', 28, 7, '#ffff55', '#3f3f15', 2);
-  c.text('Node.js, TypeScript, PostgreSQL', 28, 25, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 36, '#ffffff', '#2a2a2a');
+  // A ring around the photo. Solid inside, so a layout with a smaller photo shows a thicker ring instead of a gap.
+  const stone = new Canvas(W, H).tile(amethyst);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const outside = Math.hypot(x + 0.5 - PHOTO.x, y + 0.5 - PHOTO.y) - PHOTO.radius;
+    if (outside > 6) continue;
+    const at = (y * W + x) * 4;
+    c.set(x, y, outside > 4.8 ? [0, 0, 0, 255] : [...stone.data.subarray(at, at + 4)]);
+    if (outside > 3.6 && outside <= 4.8) c.set(x, y, [255, 255, 255, 90]);
+  }
+  // The stack stays above the ring.
+  c.text('TECH STACK', 28, 5, '#ffff55', '#3f3f15', 2);
+  c.text('Node.js, TypeScript, PostgreSQL', 28, 22, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 32, '#ffffff', '#2a2a2a');
   const right = (s: string, size: number) => W - 14 - textWidth(s) * size;
   c.title('VICTOR', right('VICTOR', 3), 8, 3);
   c.text('LIS BRONZO', right('LIS BRONZO', 2), 38, '#ff7bff', '#3f1e3f', 2);
@@ -58,4 +70,4 @@ async function wall(): Promise<Canvas> {
 
 await mkdir(out, { recursive: true });
 for (const [name, draw] of Object.entries({ landscape, wall })) await writeFile(`${out}/linkedin-${name}.png`, await (await draw()).png());
-console.log(`Covers in ${out}. Keep ${PHOTO.right}x${H - PHOTO.top} free at the bottom left.`);
+console.log(`Covers in ${out}`);
