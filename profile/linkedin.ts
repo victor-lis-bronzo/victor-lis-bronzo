@@ -44,12 +44,10 @@ async function landscape(): Promise<Canvas> {
   return c;
 }
 
-/** The composition of the 2024 cover: stack on the left, name on the right, purple edge. */
+/** The composition of the 2024 cover: stack on the left, name on the right. Its purple edge became the ring: both together made the ring look off center. */
 async function wall(): Promise<Canvas> {
   const c = new Canvas(W, H).tile(await texture('block/deepslate_tiles')).rect(0, 0, W, H, '#0f111eb8');
   const amethyst = await texture('block/amethyst_block');
-  for (let y = 0; y < H; y += 16) c.draw(amethyst, 0, y);
-  c.rect(16, 0, 2, H, '#000000');
   // A ring around the photo. Solid inside, so a layout with a smaller photo shows a thicker ring instead of a gap.
   const stone = new Canvas(W, H).tile(amethyst);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -60,8 +58,8 @@ async function wall(): Promise<Canvas> {
     if (outside > 3.6 && outside <= 4.8) c.set(x, y, [255, 255, 255, 90]);
   }
   // The stack stays above the ring.
-  c.text('TECH STACK', 28, 5, '#ffff55', '#3f3f15', 2);
-  c.text('Node.js, TypeScript, PostgreSQL', 28, 22, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 32, '#ffffff', '#2a2a2a');
+  c.text('TECH STACK', 14, 5, '#ffff55', '#3f3f15', 2);
+  c.text('Node.js, TypeScript, PostgreSQL', 14, 22, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 14, 32, '#ffffff', '#2a2a2a');
   const right = (s: string, size: number) => W - 14 - textWidth(s) * size;
   c.title('VICTOR', right('VICTOR', 3), 8, 3);
   c.text('LIS BRONZO', right('LIS BRONZO', 2), 38, '#ff7bff', '#3f1e3f', 2);
