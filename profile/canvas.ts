@@ -133,6 +133,17 @@ export class Canvas implements Picture {
     return this.text(s, Math.round(cx - (textWidth(s) * size) / 2), y, color, shadow, size);
   }
 
+  /** The game's raised title. The gray side shows only below the letters: inside, it would close the notch that tells an R from an A. */
+  title(s: string, x: number, y: number, size: number, depth = 3): this {
+    for (let e = depth; e > 0; e--) this.text(s, x, y + e, '#0b0b0b', '', size);
+    const side = new Canvas(textWidth(s) * size, 7 * size + depth);
+    for (let e = depth - 1; e > 0; e--) side.text(s, 0, e, '#5a5a62', '', size);
+    side.data.fill(0, 0, side.width * 7 * size * 4);
+    this.draw(side, x, y);
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]] as const) this.text(s, x + dx, y + dy, '#0b0b0b', '', size);
+    return this.text(s, x, y, '#f2f2f5', '', size);
+  }
+
   /** The gray window the game draws around inventories. */
   panel(x = 0, y = 0, w = this.width, h = this.height): this {
     return this.rect(x, y, w, h, '#000000').rect(x + 2, y + 2, w - 4, h - 4, '#c6c6c6')

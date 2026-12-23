@@ -13,6 +13,8 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 - **Texto, trajetória ou contato:** edite `profile.json`. Ao mudar cargo, datas ou stack, atualize também `ai.prompt`, que repete esses fatos para as IAs.
 - **Nova seção:** escreva uma função em `build.ts` que devolva o Markdown e inclua-a na lista `blocks`. Escolha um objeto do jogo que já faça o papel do conteúdo: livro para texto, progressos para carreira, inventário para ferramentas, álbum para fotos, placas para links.
 
+**Capa do LinkedIn:** `npm run linkedin -- <pasta>` desenha os modelos com o mesmo tema (`profile/linkedin.ts`). A foto do perfil cobre o canto inferior esquerdo: não ponha nada ali. Não faz parte do README, então salve fora do repositório.
+
 ## Regras do visual
 
 - **A página é toda em inglês**, inclusive `alt`, datas e pergunta para as IAs. Só este guia é em português.
