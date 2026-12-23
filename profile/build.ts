@@ -317,13 +317,14 @@ function more(): string {
   const items = (record: Record<string, string>) => Object.entries(record).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
   return details('More', [
     '**About me**', ...profile.about.full,
+    '**Experience and education**', profile.experience.map((line: string) => `- ${line}`).join('\n'),
+    '**Projects**', (profile.projects as { name: string; text: string; link: string }[]).map((project) => `- [${project.name}](${project.link}): ${project.text}`).join('\n'),
     '**Full toolbox**', items(profile.moreSkills),
     '**Events**', (profile.events as { name: string; link?: string }[]).map((event) => (event.link ? `[${event.name}](${event.link})` : event.name)).join(' | '),
-    '**Question for other AIs**', `\`\`\`text\n${prompt}\n\`\`\``,
+    '**Prompt for other AI tools**', `\`\`\`text\n${prompt}\n\`\`\``,
     '**Stats**', `<div align="center">
 <img src="https://streak-stats.demolab.com/?user=${user}&theme=dark&date_format=j%2Fn%5B%2FY%5D&background=0D1117&hide_border=true&ring=34df8b&fire=34df8b&currStreakLabel=34df8b" width="420" alt="GitHub contribution streak">
 <img src="https://raw.githubusercontent.com/${user}/${user}/output/snake.svg" width="800" alt="Snake eating the contribution graph">
-<br><img src="https://visitor-badge.laobi.icu/badge?page_id=victor-lis.victor-lis" alt="Visitor counter">
 </div>`,
   ].join('\n\n'));
 }

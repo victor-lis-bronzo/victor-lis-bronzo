@@ -3,7 +3,10 @@
   "role": "Back-end Developer",
   "tagline": "Node.js, TypeScript, PostgreSQL and IoT",
   "splash": "Problem Solver!",
-  "summary": ["Back-end developer in Brazil, working with **Node.js, TypeScript and PostgreSQL**. At **Star Seg** I work on access control: facial readers, smart lockers and ESP32/MQTT devices.", "In late 2026 I also worked in English, as a remote contractor for **Waywize** (Australia), on an AI product built with Python/FastAPI and React."],
+  "summary": [
+    "Junior back-end developer in Brazil, working with **Node.js, TypeScript and PostgreSQL**. At **Star Seg** I work on an access control platform for residential buildings: facial readers, smart lockers and ESP32/MQTT devices.",
+    "From October to December 2026 I was also a remote contractor for **Waywize** (Australia), working in English on an AI product built with Python/FastAPI and React."
+  ],
   "about": {
     "pages": [
       {
@@ -17,23 +20,23 @@
         "label": "Projects and research",
         "item": "diamond_pickaxe",
         "text": [
-          ["No face reader to test with?", "I built an emulator."],
-          ["Is MQTT safe by default?", "I built a lab to attack it."],
+          ["No facial reader to test on?", "I built an emulator."],
+          ["What if MQTT has no security?", "I designed a lab to attack it."],
           ["A team in Australia?", "I worked with them in English."]
         ]
       }
     ],
     "full": [
-      "Back-end developer working mainly with **Node.js**, **TypeScript** and **PostgreSQL** on integrations, **IoT (MQTT and ESP32)** and CI/CD. When a project needs it, I also build the screens, with **React** and **Next.js**.",
+      "Back-end developer working mainly with **Node.js**, **TypeScript** and **PostgreSQL** on integrations, **IoT (MQTT and ESP32)** and CI/CD. When a project needs it, I also build the UI, with **React** and **Next.js**.",
       "At **Star Seg** I work on access control systems, smart lockers and emergency devices. At **Waywize** (Australia) I worked in English on an AI platform, with **Python (FastAPI)** and React.",
-      "I have a technical degree in Systems Development from Etec, with a [final project](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) built on Arduino, and I am studying Systems Analysis and Development at IFSP."
+      "I have a technical diploma (vocational) in Systems Development from Etec, with a [final project](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) built on Arduino, and I am working on a degree in Systems Analysis and Development at IFSP, expected in 2027."
     ]
   },
   "projects": [
     {
       "name": "Facial reader emulator",
       "item": "ender_eye",
-      "text": "Test Control iD face readers in CI, with no hardware. Open source, runs on Docker.",
+      "text": "Test Control iD facial readers in CI, with no hardware. Open source, runs in Docker.",
       "link": "https://github.com/victor-lis-bronzo/controlid-facial-emulator"
     },
     {
@@ -44,37 +47,18 @@
     }
   ],
   "trajectory": [
-    {
-      "place": "Etec",
-      "role": "Tech degree",
-      "date": "2022-2024",
-      "item": "book"
-    },
-    {
-      "place": "Freelancer",
-      "role": "Developer",
-      "date": "2023-2025",
-      "item": "iron_pickaxe"
-    },
-    {
-      "place": "IFSP",
-      "role": "College",
-      "date": "2025-2027",
-      "item": "enchanted_book"
-    },
-    {
-      "place": "Waywize",
-      "role": "Contract",
-      "date": "Oct-Dec 2026",
-      "item": "compass_00"
-    },
-    {
-      "place": "Star Seg",
-      "role": "Junior Dev",
-      "date": "2025-today",
-      "item": "redstone",
-      "current": true
-    }
+    { "place": "Etec", "role": "Tech diploma", "date": "2022-2024", "item": "book" },
+    { "place": "Freelancer", "role": "Developer", "date": "2023-2025", "item": "iron_pickaxe" },
+    { "place": "IFSP", "role": "IT degree", "date": "Due in 2027", "item": "enchanted_book" },
+    { "place": "Star Seg", "role": "Junior Dev", "date": "2025-today", "item": "redstone", "current": true },
+    { "place": "Waywize", "role": "Contract", "date": "Oct-Dec 2026", "item": "compass_00" }
+  ],
+  "experience": [
+    "**Star Seg**, Brazil: Junior Developer, March 2025 to today",
+    "**Waywize**, Australia: Software Engineer, remote contract, October to December 2026",
+    "**Freelance** developer, September 2023 to March 2025",
+    "**IFSP**: degree in Systems Analysis and Development, 2025 to 2027 (in progress)",
+    "**Etec**: technical diploma in Systems Development, 2022 to 2024"
   ],
   "skills": [
     ["TypeScript", "typescript"],
@@ -115,7 +99,7 @@
       "- Freelance developer (Sep 2023 to Mar 2025).",
       "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; also Python, React and Next.js.",
       "- Projects: facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), npm tools.",
-      "- Education: Systems Analysis and Development at IFSP (in progress); technical degree in Systems Development from Etec.",
+      "- Education: Systems Analysis and Development at IFSP (degree in progress, expected 2027); technical diploma (vocational) in Systems Development from Etec.",
       "",
       "LinkedIn: https://www.linkedin.com/in/victor-lis-bronzo/",
       "GitHub: https://github.com/victor-lis-bronzo",
@@ -125,7 +109,7 @@
   },
   "events": [
     {
-      "name": "Final project, top grade",
+      "name": "Eco-Play final project, top grade",
       "photo": "tcc-nota-maxima.jpg",
       "link": "https://lnkd.in/p/dbXhgxfu"
     },
