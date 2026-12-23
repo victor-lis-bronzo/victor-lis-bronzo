@@ -15,9 +15,9 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 
 ## Regras do visual
 
-- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, as duas páginas de "Sobre mim" (até 6 linhas cada) e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
-- **O rodapé é uma cena só.** Placas de contato e card do commit-craft em pé na grama, botões de IA na terra, sem espaço entre as duas linhas. O `text` de cada contato aparece só no `alt`.
-- **"Sobre mim" lidera, commit-craft é detalhe.** O livro com foto vem logo após o topo, em tom de conversa: explica o que ele faz em vez de listar termos. O card fica pequeno, no rodapé.
+- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, as duas páginas de "Sobre mim" (até 7 linhas cada) e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
+- **O rodapé é uma cena só.** Duas placas pequenas e, entre elas, um mural de madeira com o card do commit-craft; botões de IA na terra. O `text` de cada contato aparece só no `alt`.
+- **"Sobre mim" lidera, commit-craft é detalhe.** O livro vem logo após o topo e conta histórias concretas ("faltava leitor para testar? criei um emulador"). Uma versão com resumo de currículo foi rejeitada como "sem alma". Todo fato precisa ser verdadeiro e verificável nos repositórios ou com o dono. Sem `about.photo`, o texto ocupa as duas páginas inteiras.
 - **Marca real, estilo do jogo.** Ferramentas usam o próprio logo em pixel art. Itens do Minecraft representando ferramentas foram testados e rejeitados: ninguém entende que redstone é Redis.
 - **Uma grade de pixels.** Tudo é desenhado em um `Canvas` de 420px de largura e ampliado 4x. Texto usa a fonte do jogo em tamanho inteiro (1 ou 2). Só as fotos têm resolução maior.
 - **Texto que não cabe quebra o build.** Encurte o texto; o limite protege a moldura.
@@ -28,7 +28,9 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 - Um link dentro de um SVG não funciona no README. Cada coisa clicável é uma imagem própria dentro de `<a>`, e por isso botões e placas são separados. O álbum é uma imagem só, então os links dos eventos ficam no "Ver mais".
 - Imagens lado a lado só se encaixam sem espaço entre as tags, com `align="top"` e larguras que somem 100%.
 - SVG não carrega fontes nem imagens externas: tudo vai embutido. Animação só com CSS, e com `prefers-reduced-motion` a imagem parada precisa fazer sentido sozinha.
-- O card do commit-craft tem 204x86 e entra na metade do tamanho, onde os pixels continuam nítidos. As placas têm a mesma altura dele; se o card mudar de proporção, ajuste `CARD` em `build.ts`.
+- O card do commit-craft tem 204x86, muda todo dia e entra na metade do tamanho, onde os pixels continuam nítidos. O README não sobrepõe imagens, então o mural é montado em pedaços em volta dele. Se o card mudar de proporção, ajuste `CARD` em `build.ts`.
+- Cada linha de imagens tem no mínimo 24px na tela, senão aparece uma fresta embaixo. No celular isso são 30 pixels do `Canvas` (`ROW_MIN`).
+- O endereço de cada imagem leva `?v=` com o hash do conteúdo, para o cache não misturar versões.
 
 ## Privacidade
 
