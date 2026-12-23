@@ -6,7 +6,7 @@
 
 <br>
 
-<div align="center"><a href="https://github.com/victor-lis-bronzo/commit-craft"><img src="./assets/commit-craft.svg" width="48.571%" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft"></a><img src="./assets/minecraft/about.png" width="51.429%" align="top" alt="Sobre mim: Back-end de integrações, IoT e CI/CD. Controle de acesso e armários inteligentes na Star Seg. IA na Waywize (Austrália)."></div>
+<div align="center"><img src="./assets/minecraft/about.png" width="63.810%" align="top" alt="Sobre mim: Back-end de integrações, IoT e CI/CD. Controle de acesso e armários inteligentes na Star Seg. IA na Waywize (Austrália)."><a href="https://github.com/victor-lis-bronzo/commit-craft"><img src="./assets/commit-craft.svg" width="36.146%" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft"></a></div>
 
 <br>
 

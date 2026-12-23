@@ -73,19 +73,21 @@ ${await embed(sky, '')}${stars}<g class="clouds">${clouds}</g>${await embed(land
   return image('header.svg', `${profile.name}, ${profile.role}. ${profile.tagline}. ${profile.splash}`);
 }
 
-/** Shares a row with the commit-craft card, which is 204x86, so this one has the same height. */
-const CARD = { width: 204, height: 86, gap: 10 };
+/** The introduction leads its row; the commit-craft card, which is 204x86, follows it scaled down to the same height. */
+const ROW = { height: 64, gap: 8 };
+const CARD_WIDTH = (ROW.height * 204) / 86;
 const share = (pixels: number) => `${((pixels / WIDTH) * 100).toFixed(3)}%`;
 
 async function about(): Promise<string> {
   const { title, text } = profile.about as { title: string; text: string };
-  const [w, h, x] = [WIDTH - CARD.width, CARD.height, CARD.gap];
-  const lines = wrap(text, w - x - 26);
-  if (lines.length > 4) throw new Error(`about.text needs ${lines.length} lines and only 4 fit. Shorten it in profile.json.`);
-  const c = new Canvas(w, h).rect(x, 0, w - x, h, '#2a1208').rect(x + 2, 2, w - x - 4, h - 4, '#5a2d16').rect(x + 6, 6, w - x - 12, h - 12, '#fdf6e3');
-  ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(x + 6 + k, 6, 1, h - 12, shade));
-  c.text(title, x + 14, 14, '#7a2a1a');
-  lines.forEach((line, k) => c.text(line, x + 14, 29 + k * 11, '#1c1208'));
+  const [w, h] = [Math.floor(WIDTH - CARD_WIDTH), ROW.height];
+  const page = w - ROW.gap;
+  const lines = wrap(text, page - 26);
+  if (lines.length > 3) throw new Error(`about.text needs ${lines.length} lines and only 3 fit. Shorten it in profile.json.`);
+  const c = new Canvas(w, h).rect(0, 0, page, h, '#2a1208').rect(2, 2, page - 4, h - 4, '#5a2d16').rect(5, 5, page - 10, h - 10, '#fdf6e3');
+  ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(5 + k, 5, 1, h - 10, shade));
+  c.text(title, 14, 11, '#7a2a1a');
+  lines.forEach((line, k) => c.text(line, 14, 25 + k * 11, '#1c1208'));
   await save('about.png', await c.png());
   return image('about.png', `${title}: ${text}`, share(w));
 }
@@ -244,8 +246,8 @@ function more(): string {
 }
 
 const user = 'victor-lis-bronzo';
-const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
-const blocks = [await header(), card + (await about()), await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
+const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD_WIDTH)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
+const blocks = [await header(), (await about()) + card, await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
 const readme = [
   '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
   ...blocks.map((html) => `<div align="center">${html}</div>`),

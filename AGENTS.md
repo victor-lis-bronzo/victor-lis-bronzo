@@ -15,8 +15,9 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 
 ## Regras do visual
 
-- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, 4 linhas de "Sobre mim" e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
+- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, 3 linhas de "Sobre mim" e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
 - **O rodapé é uma cena só.** Placas de contato na grama e botões de IA na terra logo abaixo, sem espaço entre as duas linhas. O `text` de cada contato aparece só no `alt`.
+- **"Sobre mim" lidera, commit-craft é detalhe.** O texto vem primeiro e é mais largo; o card acompanha.
 - **Marca real, estilo do jogo.** Ferramentas usam o próprio logo em pixel art. Itens do Minecraft representando ferramentas foram testados e rejeitados: ninguém entende que redstone é Redis.
 - **Uma grade de pixels.** Tudo é desenhado em um `Canvas` de 420px de largura e ampliado 4x. Texto usa a fonte do jogo em tamanho inteiro (1 ou 2). Só as fotos têm resolução maior.
 - **Texto que não cabe quebra o build.** Encurte o texto; o limite protege a moldura.
@@ -27,7 +28,7 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 - Um link dentro de um SVG não funciona no README. Cada coisa clicável é uma imagem própria dentro de `<a>`, e por isso botões e placas são separados. O álbum é uma imagem só, então os links dos eventos ficam no "Ver mais".
 - Imagens lado a lado só se encaixam sem espaço entre as tags, com `align="top"` e larguras que somem 100%.
 - SVG não carrega fontes nem imagens externas: tudo vai embutido. Animação só com CSS, e com `prefers-reduced-motion` a imagem parada precisa fazer sentido sozinha.
-- O card do commit-craft tem 204x86 e divide a linha com o "Sobre mim", que usa a mesma altura. Se o card mudar de proporção, ajuste `CARD` em `build.ts`.
+- O card do commit-craft tem 204x86 e entra reduzido, na altura do "Sobre mim" ao lado. Se o card mudar de proporção, ajuste `CARD_WIDTH` em `build.ts`.
 
 ## Privacidade
 
