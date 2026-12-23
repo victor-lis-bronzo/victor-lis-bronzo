@@ -81,30 +81,30 @@ const ROW_MIN = 30;
 /** Rounded down, so a row never adds up to more than 100% and wraps. */
 const share = (pixels: number) => `${Math.floor((pixels / WIDTH) * 100_000) / 1000}%`;
 
-/** An open book in the album's style. The photo sits in the first page's corner and the text flows around it. */
+/** An open book in the album's style. Each page has a framed picture, a title with its label, and the text below. */
 async function about(): Promise<string> {
-  const { photo, pages } = profile.about as { photo: string; pages: { title: string; text: string }[] };
-  const [PHOTO, LINE, ROWS] = [48, 12, 7];
-  const H = 38 + ROWS * LINE + 8;
+  const pages = profile.about.pages as { title: string; label: string; text: string; photo?: string; item?: string }[];
+  const [FRAME, TOP, ROWS, WIDE] = [36, 15, 6, 178];
+  const TEXT = TOP + FRAME + 7;
+  const H = TEXT + ROWS * 11 + 12;
   const c = new Canvas(WIDTH, H).rect(0, 0, WIDTH, H, '#2a1208').rect(2, 2, WIDTH - 4, H - 4, '#5a2d16').rect(2, 2, WIDTH - 4, 2, '#7d4424').rect(2, H - 4, WIDTH - 4, 2, '#3d1c0c').rect(6, 6, WIDTH - 12, H - 12, '#fdf6e3');
   ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(207 - k * 3, 6, 3, H - 12, shade).rect(210 + k * 3, 6, 3, H - 12, shade));
 
-  const [px, py] = [16, 15];
-  c.rect(px, py, PHOTO, PHOTO, '#cdbb90').rect(px + 1, py + 1, PHOTO - 2, PHOTO - 2, '#ffffff');
-  for (const [x, y] of [[px - 2, py - 2], [px + PHOTO - 3, py - 2], [px - 2, py + PHOTO - 3], [px + PHOTO - 3, py + PHOTO - 3]] as const) c.rect(x, y, 5, 5, '#7a4a26');
-
-  pages.forEach((page, i) => {
-    const left = i ? 226 : 16;
-    const y = (line: number) => 33 + line * LINE;
-    const indent = (line: number) => (i === 0 && y(line) < py + PHOTO + 2 ? PHOTO + 9 : 0);
-    const lines = wrap(page.text, (line) => 178 - indent(line));
+  const photos: sharp.OverlayOptions[] = [];
+  for (const [i, page] of pages.entries()) {
+    const x = i ? 226 : 17;
+    const lines = wrap(page.text, WIDE);
     if (lines.length > ROWS) throw new Error(`"${page.title}" needs ${lines.length} lines and only ${ROWS} fit. Shorten it in profile.json.`);
-    c.text(fits(page.title, 178 - indent(0), 'a book page'), left + indent(0), 17, '#7a2a1a');
-    lines.forEach((line, k) => c.text(line, left + indent(k), y(k), '#1c1208'));
-  });
-  const face = await sharp(await readFile(path(`profile/${photo}`))).resize((PHOTO - 6) * SCALE, (PHOTO - 6) * SCALE).toBuffer();
-  await save('about.webp', await sharp(await c.png()).composite([{ input: face, left: (px + 3) * SCALE, top: (py + 3) * SCALE }]).webp({ quality: 92 }).toBuffer());
-  return image('about.webp', pages.map((page) => `${page.title}: ${page.text}`).join(' '));
+    c.rect(x, TOP, FRAME, FRAME, '#cdbb90').rect(x + 1, TOP + 1, FRAME - 2, FRAME - 2, page.photo ? '#ffffff' : '#e9dcb8');
+    for (const [a, b] of [[x - 2, TOP - 2], [x + FRAME - 3, TOP - 2], [x - 2, TOP + FRAME - 3], [x + FRAME - 3, TOP + FRAME - 3]] as const) c.rect(a, b, 5, 5, '#7a4a26');
+    if (page.item) c.enlarged(await texture(`item/${page.item}`), x + 2, TOP + 2, 2);
+    if (page.photo) photos.push({ input: await sharp(await readFile(path(`profile/${page.photo}`))).resize((FRAME - 4) * SCALE, (FRAME - 4) * SCALE).toBuffer(), left: (x + 2) * SCALE, top: (TOP + 2) * SCALE });
+    const beside = x + FRAME + 9;
+    c.text(fits(page.title, WIDE - FRAME - 9, 'a book page'), beside, TOP + 8, '#7a2a1a').text(fits(page.label, WIDE - FRAME - 9, 'a book page'), beside, TOP + 21, '#8d7a50');
+    lines.forEach((line, k) => c.text(line, x, TEXT + k * 11, '#1c1208'));
+  }
+  await save('about.webp', await sharp(await c.png()).composite(photos).webp({ quality: 92 }).toBuffer());
+  return image('about.webp', pages.map((page) => `${page.title} (${page.label}): ${page.text}`).join(' '));
 }
 
 async function trajectory(): Promise<string> {

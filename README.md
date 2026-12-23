@@ -6,7 +6,7 @@
 
 <br>
 
-<div align="center"><img src="./assets/minecraft/about.webp?v=4978746e" width="100%" align="top" alt="Meu código abre portas: E não é jeito de falar. Quando alguém olha para um leitor facial e a porta destrava, é o tipo de sistema que eu construo na Star Seg: do sensor na parede ao back-end que decide quem entra. E eu gosto do difícil: Faltava leitor facial para testar? Criei um emulador open source. MQTT é seguro? Montei um laboratório para atacar e medir. Time na Austrália? Trabalhei em inglês, em uma plataforma com IA."></div>
+<div align="center"><img src="./assets/minecraft/about.webp?v=bcf4df29" width="100%" align="top" alt="Meu código abre portas (Star Seg): E não é jeito de falar. Quando alguém olha para um leitor facial e a porta destrava, é o tipo de sistema que eu construo na Star Seg: do sensor na parede ao back-end que decide quem entra. E eu gosto do difícil (Projetos e pesquisa): Faltava leitor facial para testar? Criei um emulador open source. MQTT é seguro? Montei um laboratório para atacar e medir. Time na Austrália? Trabalhei em inglês, em uma plataforma com IA."></div>
 
 <br>
 

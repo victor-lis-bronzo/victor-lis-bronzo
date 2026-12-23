@@ -4,10 +4,9 @@
   "tagline": "Node.js, TypeScript, PostgreSQL e IoT",
   "splash": "Problem Solver!",
   "about": {
-    "photo": "avatar.jpg",
     "pages": [
-      { "title": "Meu código abre portas", "text": "E não é jeito de falar. Quando alguém olha para um leitor facial e a porta destrava, é o tipo de sistema que eu construo na Star Seg: do sensor na parede ao back-end que decide quem entra." },
-      { "title": "E eu gosto do difícil", "text": "Faltava leitor facial para testar? Criei um emulador open source. MQTT é seguro? Montei um laboratório para atacar e medir. Time na Austrália? Trabalhei em inglês, em uma plataforma com IA." }
+      { "title": "Meu código abre portas", "label": "Star Seg", "photo": "avatar.jpg", "text": "E não é jeito de falar. Quando alguém olha para um leitor facial e a porta destrava, é o tipo de sistema que eu construo na Star Seg: do sensor na parede ao back-end que decide quem entra." },
+      { "title": "E eu gosto do difícil", "label": "Projetos e pesquisa", "item": "diamond_pickaxe", "text": "Faltava leitor facial para testar? Criei um emulador open source. MQTT é seguro? Montei um laboratório para atacar e medir. Time na Austrália? Trabalhei em inglês, em uma plataforma com IA." }
     ],
     "full": [
       "Desenvolvedor **back-end**, trabalhando principalmente com **Node.js**, **TypeScript** e **PostgreSQL**, em integrações, **IoT (MQTT e ESP32)** e CI/CD. Quando o projeto pede, vou até as telas com **React** e **Next.js**.",

@@ -48,13 +48,11 @@ export function textWidth(s: string): number {
   }, -1);
 }
 
-/** The width may depend on the line, for text that flows around a picture. */
-export function wrap(s: string, width: number | ((line: number) => number)): string[] {
-  const room = typeof width === 'number' ? () => width : width;
+export function wrap(s: string, width: number): string[] {
   const lines: string[] = [];
   for (const word of s.split(' ')) {
     const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
-    if (lines.length && textWidth(longer) <= room(lines.length - 1)) lines[lines.length - 1] = longer;
+    if (lines.length && textWidth(longer) <= width) lines[lines.length - 1] = longer;
     else lines.push(word);
   }
   return lines;
@@ -94,6 +92,15 @@ export class Canvas implements Picture {
     for (let j = 0; j < p.height; j++) for (let i = 0; i < p.width; i++) {
       const at = (j * p.width + i) * 4;
       this.set(x + i, y + j, [0, 1, 2, 3].map((c) => (p.data[at + c]! * t[c]!) / 255));
+    }
+    return this;
+  }
+
+  /** Draws a texture with each of its pixels enlarged. */
+  enlarged(p: Picture, x: number, y: number, size: number): this {
+    for (let j = 0; j < p.height * size; j++) for (let i = 0; i < p.width * size; i++) {
+      const at = (Math.floor(j / size) * p.width + Math.floor(i / size)) * 4;
+      this.set(x + i, y + j, [...p.data.subarray(at, at + 4)]);
     }
     return this;
   }
