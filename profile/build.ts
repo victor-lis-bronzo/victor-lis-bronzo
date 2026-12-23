@@ -145,7 +145,7 @@ async function projects(): Promise<string> {
 }
 
 async function trajectory(): Promise<string> {
-  const steps = profile.trajectory as { place: string; role: string; date: string; item: string; current?: boolean }[];
+  const steps = profile.trajectory as { place: string; role: string; date: string; item: string; current?: boolean; special?: boolean }[];
   const column = Math.floor(404 / steps.length);
   const H = 86;
   const c = new Canvas(WIDTH, H).tile(await texture('block/deepslate')).rect(0, 0, WIDTH, H, '#00000080');
@@ -153,9 +153,9 @@ async function trajectory(): Promise<string> {
   const center = (i: number) => 8 + Math.round(column * (i + 0.5));
   c.rect(center(0), 21, center(steps.length - 1) - center(0), 4, '#000000').rect(center(0), 22, center(steps.length - 1) - center(0), 2, '#ffffff');
   for (const [i, s] of steps.entries()) {
-    const frame = s.current ? 'challenge' : 'task';
+    const frame = s.special ? 'challenge' : s.current ? 'goal' : 'task';
     c.draw(await texture(`gui/sprites/advancements/${frame}_frame_obtained`), center(i) - 13, 10).draw(await texture(`item/${s.item}`), center(i) - 8, 15);
-    [[s.place, s.current ? '#55ff55' : '#ffff55'], [s.role, '#ffffff'], [s.date, '#a8a8a8']].forEach(([line, color], k) => c.centered(fits(line!, column - 4, 'the trajectory'), center(i), 41 + k * 12, color!, '#1c1c1c'));
+    [[s.place, s.special ? '#ff7bff' : s.current ? '#55ff55' : '#ffff55'], [s.role, '#ffffff'], [s.date, '#a8a8a8']].forEach(([line, color], k) => c.centered(fits(line!, column - 4, 'the trajectory'), center(i), 41 + k * 12, color!, '#1c1c1c'));
   }
   await save('trajectory.png', await c.png());
   return image('trajectory.png', `Career: ${steps.map((s) => `${s.place}, ${s.role}, ${s.date}`).join('; ')}`);
@@ -318,7 +318,7 @@ function more(): string {
   return details('More', [
     '**About me**', ...profile.about.full,
     '**Experience and education**', profile.experience.map((line: string) => `- ${line}`).join('\n'),
-    '**Projects**', (profile.projects as { name: string; text: string; link: string }[]).map((project) => `- [${project.name}](${project.link}): ${project.text}`).join('\n'),
+    '**Projects**', ([...profile.projects, ...profile.moreProjects] as { name: string; text: string; link: string }[]).map((project) => `- [${project.name}](${project.link}): ${project.text}`).join('\n'),
     '**Full toolbox**', items(profile.moreSkills),
     '**Events**', (profile.events as { name: string; link?: string }[]).map((event) => (event.link ? `[${event.name}](${event.link})` : event.name)).join(' | '),
     '**Prompt for other AI tools**', `\`\`\`text\n${prompt}\n\`\`\``,

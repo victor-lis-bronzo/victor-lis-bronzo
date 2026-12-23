@@ -21,7 +21,7 @@
         "item": "diamond_pickaxe",
         "text": [
           ["No facial reader to test on?", "I built an emulator."],
-          ["What if MQTT has no security?", "I designed a lab to attack it."],
+          ["Want to practice English?", "I turned videos into lessons."],
           ["A team in Australia?", "I worked with them in English."]
         ]
       }
@@ -34,14 +34,19 @@
   },
   "projects": [
     {
-      "name": "Facial reader emulator",
-      "item": "ender_eye",
-      "text": "Test Control iD integrations in CI without the device. Open source, runs in Docker.",
-      "link": "https://github.com/victor-lis-bronzo/controlid-facial-emulator"
+      "name": "LangClips", "item": "music_disc_cat",
+      "text": "Turns short videos into English lessons: job queue, Whisper AI and live progress.",
+      "link": "https://github.com/victor-lis-bronzo/langclips"
     },
     {
+      "name": "Facial reader emulator", "item": "ender_eye",
+      "text": "Test Control iD integrations in CI without the device. Open source, runs in Docker.",
+      "link": "https://github.com/victor-lis-bronzo/controlid-facial-emulator"
+    }
+  ],
+  "moreProjects": [
+    {
       "name": "IoT StressBed",
-      "item": "brewing_stand",
       "text": "Research lab: attacks an open MQTT broker and compares it with one secured by mTLS.",
       "link": "https://github.com/victor-lis-bronzo/iot-stressbed"
     }
@@ -51,7 +56,7 @@
     { "place": "Freelancer", "role": "Developer", "date": "2023-2025", "item": "iron_pickaxe" },
     { "place": "IFSP", "role": "IT degree", "date": "Due in 2027", "item": "enchanted_book" },
     { "place": "Star Seg", "role": "Junior Dev", "date": "2025-today", "item": "redstone", "current": true },
-    { "place": "Waywize", "role": "Contract", "date": "Oct-Dec 2026", "item": "compass_00" }
+    { "place": "Waywize", "role": "Contract", "date": "Oct-Dec 2026", "item": "compass_00", "special": true }
   ],
   "experience": [
     "**Star Seg**, Brazil: Junior Developer, March 2025 to today",
@@ -98,7 +103,7 @@
       "- Waywize, Australia (Oct to Dec 2026): remote contract, in English, with Python/FastAPI and React.",
       "- Freelance developer (Sep 2023 to Mar 2025).",
       "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; also Python, React and Next.js.",
-      "- Projects: facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), a CLI that rolls back Prisma migrations (npmjs.com/package/prisma-true-rollback-cli).",
+      "- Projects: LangClips, which turns videos into English listening lessons with NestJS, BullMQ and Whisper (github.com/victor-lis-bronzo/langclips), facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), a CLI that rolls back Prisma migrations (npmjs.com/package/prisma-true-rollback-cli).",
       "- Education: Systems Analysis and Development at IFSP (degree in progress, expected 2027); technical diploma (vocational) in Systems Development from Etec.",
       "",
       "LinkedIn: https://www.linkedin.com/in/victor-lis-bronzo/",
