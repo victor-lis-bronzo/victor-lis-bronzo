@@ -9,11 +9,11 @@ const profile = JSON.parse(await readFile(path('profile/profile.json'), 'utf8'))
 const OUT = 'assets/minecraft';
 const WIDTH = 420; // every full row; tiles divide it exactly: 210, 140, 105
 
-await rm(path(OUT), { recursive: true, force: true });
-await mkdir(path(OUT), { recursive: true });
 await loadFont();
 
-const save = (name: string, data: Buffer | string) => writeFile(path(`${OUT}/${name}`), data);
+// Kept in memory until everything is drawn, so a build that fails leaves the current images alone.
+const files = new Map<string, Buffer | string>();
+const save = async (name: string, data: Buffer | string) => void files.set(name, data);
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const image = (name: string, alt: string, width = '100%') => `<img src="./${OUT}/${name}" width="${width}" align="top" alt="${escape(alt)}">`;
 const link = (href: string, inner: string) => `<a href="${escape(href)}">${inner}</a>`;
@@ -249,5 +249,8 @@ const readme = [
   ...blocks.map((html) => `<div align="center">${html}</div>`),
   more(),
 ].join('\n\n<br>\n\n');
+await rm(path(OUT), { recursive: true, force: true });
+await mkdir(path(OUT), { recursive: true });
+for (const [name, data] of files) await writeFile(path(`${OUT}/${name}`), data);
 await writeFile(path('README.md'), `${readme}\n`);
 console.log(`README.md and ${OUT} are up to date: ${profile.events.length} events, ${profile.skills.length} tools`);

@@ -6,7 +6,7 @@
 
 <br>
 
-<div align="center"><a href="https://github.com/victor-lis-bronzo/commit-craft"><img src="./assets/commit-craft.svg" width="48.571%" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft"></a><img src="./assets/minecraft/about.png" width="51.429%" align="top" alt="Sobre mim: Crio o back-end de integrações, IoT e CI/CD. Na Star Seg: controle de acesso e armários inteligentes. Na Waywize (Austrália): plataforma com IA, em inglês."></div>
+<div align="center"><a href="https://github.com/victor-lis-bronzo/commit-craft"><img src="./assets/commit-craft.svg" width="48.571%" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft"></a><img src="./assets/minecraft/about.png" width="51.429%" align="top" alt="Sobre mim: Back-end de integrações, IoT e CI/CD. Controle de acesso e armários inteligentes na Star Seg. IA na Waywize (Austrália)."></div>
 
 <br>
 
@@ -31,7 +31,15 @@
 <br>
 
 <details>
-<summary>Ver mais: ferramentas, posts dos eventos e estatísticas</summary>
+<summary>Ver mais: sobre mim, ferramentas, posts dos eventos e estatísticas</summary>
+
+**Sobre mim**
+
+Desenvolvedor **back-end**, trabalhando principalmente com **Node.js**, **TypeScript** e **PostgreSQL**, em integrações, **IoT (MQTT e ESP32)** e CI/CD. Quando o projeto pede, vou até as telas com **React** e **Next.js**.
+
+Na **StarSeg**, atuo em sistemas de controle de acesso, armários inteligentes e dispositivos de emergência. Na **Waywize** (Austrália), trabalhei em inglês em uma plataforma com IA, com **Python (FastAPI)** e React.
+
+Formado em Desenvolvimento de Sistemas pela Etec, com [TCC](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) em Arduino, e atualmente cursando Análise e Desenvolvimento de Sistemas no IFSP.
 
 **Todas as ferramentas**
 
