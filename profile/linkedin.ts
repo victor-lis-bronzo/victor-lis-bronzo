@@ -12,8 +12,13 @@ const icon = (name: string) => load(new URL(`icons/${name}.png`, import.meta.url
 
 await loadFont();
 
+/** Raised letters. The gray side shows only below them: inside, it would close the notch that tells an R from an A. */
 function title(c: Canvas, s: string, x: number, y: number, size: number, depth = 3) {
-  for (let e = depth; e > 0; e--) c.text(s, x, y + e, e === depth ? '#0b0b0b' : '#3c3c42', '', size);
+  for (let e = depth; e > 0; e--) c.text(s, x, y + e, '#0b0b0b', '', size);
+  const side = new Canvas(textWidth(s) * size, 7 * size + depth);
+  for (let e = depth - 1; e > 0; e--) side.text(s, 0, e, '#5a5a62', '', size);
+  side.data.fill(0, 0, side.width * 7 * size * 4);
+  c.draw(side, x, y);
   for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]] as const) c.text(s, x + dx, y + dy, '#0b0b0b', '', size);
   c.text(s, x, y, '#f2f2f5', '', size);
 }
@@ -35,8 +40,8 @@ async function landscape(): Promise<Canvas> {
   c.draw(poppy!, 6 * 16, 67).draw(dandelion!, 7 * 16, 67);
 
   const name = 'VICTOR LIS BRONZO';
-  title(c, name, Math.round((W - textWidth(name) * 3) / 2), 8, 3);
-  c.centered('Back-end Developer', W / 2, 40, '#ffffff', '#2a2a2a', 2);
+  title(c, name, Math.round((W - textWidth(name) * 3) / 2), 5, 3);
+  c.centered('Back-end Developer | IoT', W / 2, 32, '#ffffff', '#2a2a2a', 2);
   // The game's hotbar, with slots large enough for the README's tool icons.
   const tools = ['nodedotjs', 'typescript', 'nestjs', 'postgresql', 'redis', 'docker', 'mqtt', 'python'];
   const [SLOT, y] = [27, 63];
@@ -52,12 +57,13 @@ async function wall(): Promise<Canvas> {
   const amethyst = await texture('block/amethyst_block');
   for (let y = 0; y < H; y += 16) c.draw(amethyst, 0, y);
   c.rect(16, 0, 2, H, '#000000');
-  c.text('TECH STACK', 28, 10, '#ffff55', '#3f3f15', 2);
-  c.text('Node.js, TypeScript, PostgreSQL', 28, 32, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 45, '#ffffff', '#2a2a2a');
+  // On a phone the photo reaches higher, so the stack ends above the middle.
+  c.text('TECH STACK', 28, 7, '#ffff55', '#3f3f15', 2);
+  c.text('Node.js, TypeScript, PostgreSQL', 28, 25, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 36, '#ffffff', '#2a2a2a');
   const right = (s: string, size: number) => W - 14 - textWidth(s) * size;
-  title(c, 'VICTOR', right('VICTOR', 4), 10, 4, 4);
-  c.text('LIS BRONZO', right('LIS BRONZO', 2), 46, '#ff7bff', '#3f1e3f', 2);
-  c.text('Back-end Developer', right('Back-end Developer', 1), 69, '#ffffff', '#2a2a2a').text('Coding since 2022', right('Coding since 2022', 1), 81, '#aaaaaa', '#2a2a2a');
+  title(c, 'VICTOR', right('VICTOR', 3), 8, 3);
+  c.text('LIS BRONZO', right('LIS BRONZO', 2), 38, '#ff7bff', '#3f1e3f', 2);
+  c.text('Back-end Developer', right('Back-end Developer', 2), 70, '#ffffff', '#2a2a2a', 2);
   return c;
 }
 
