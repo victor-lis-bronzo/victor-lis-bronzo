@@ -228,7 +228,7 @@ async function events(): Promise<string> {
     return sharp(await c.png()).composite([{ input: photo, left: (x + 6) * SCALE, top: 32 * SCALE }]).webp({ quality: 80 }).toBuffer();
   };
   const front = leather().rect(10, 10, W - 20, 1, '#c99a3c').rect(10, H - 11, W - 20, 1, '#c99a3c').rect(10, 10, 1, H - 20, '#c99a3c').rect(W - 11, 10, 1, H - 20, '#c99a3c').rect(0, 0, 8, H, '#3d1c0c');
-  front.centered('Events', W / 2 + 3, 40, '#ffd970', '#2a1208', 3).centered('Life beyond the code', W / 2 + 3, 72, '#f0dcb0', '#2a1208');
+  front.centered('Events', W / 2 + 3, 40, '#ffd970', '#2a1208', 3).centered('Life beyond code', W / 2 + 3, 72, '#f0dcb0', '#2a1208');
   const item = await texture('item/writable_book');
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
     const i = (y * 16 + x) * 4;
