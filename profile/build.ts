@@ -151,20 +151,26 @@ async function events(): Promise<string> {
   const [W, H] = [105, 90];
   const wall = (w: number, h: number, dx: number, dy: number) => new Canvas(w, h).tile(planks, dx, dy).rect(0, 0, w, h, '#00000030');
   const all = profile.events as { name: string; photo: string; link: string; crop?: string }[];
-  await save('events-title.png', await wall(WIDTH, 22, 0, 10).text('Eventos: a jornada além do código', 6, 9, '#ffffff', '#2a1c0c').png());
-  await save('events-empty.png', await wall(W, H, 0, 0).png());
+
+  // The title takes whatever the frames leave over in the first row, so the wall is always a full rectangle.
+  const span = 4 - (all.length % 4);
+  const w = span * W;
+  const title = wall(w, H, 0, 0).rect(6, 6, w - 10, 66, '#00000050').rect(4, 4, w - 10, 66, '#3e2a12').draw(new Canvas(w - 14, 62).tile(await texture('block/oak_planks')), 6, 6);
+  const lines = wrap('A jornada além do código', w - 22);
+  title.centered('Eventos', w / 2 - 1, 30 - lines.length * 5, '#1b1206', '', 2);
+  lines.forEach((line, i) => title.centered(line, w / 2 - 1, 52 - lines.length * 5 + i * 11, '#1b1206'));
+  await save('events-title.png', await title.png());
+
   const tiles = await Promise.all(all.map(async (event, i) => {
-    const c = wall(W, H, (i % 4) * W, Math.floor(i / 4) * H).rect(6, 6, 95, 66, '#00000050').rect(4, 4, 95, 66, '#3b2710').rect(5, 5, 93, 64, '#b58a4f').rect(8, 8, 87, 58, '#3b2710');
+    const cell = i + span;
+    const c = wall(W, H, (cell % 4) * W, Math.floor(cell / 4) * H).rect(6, 6, 95, 66, '#00000050').rect(4, 4, 95, 66, '#3b2710').rect(5, 5, 93, 64, '#b58a4f').rect(8, 8, 87, 58, '#3b2710');
     c.text(fits(event.name, 97, 'an event frame'), 5, 75, '#ffffff', '#2a1c0c');
     const photo = await sharp(await readFile(path(`profile/events/${event.photo}`))).rotate().resize(85 * SCALE, 56 * SCALE, { position: event.crop ?? 'centre' }).toBuffer();
     const file = `event-${event.photo.replace(/\.\w+$/, '')}.webp`;
     await save(file, await sharp(await c.png()).composite([{ input: photo, left: 9 * SCALE, top: 9 * SCALE }]).webp({ quality: 86 }).toBuffer());
     return link(event.link, image(file, `Evento: ${event.name}`, '25%'));
   }));
-  const grid = (list: string[]) => list.concat(Array((4 - (list.length % 4)) % 4).fill(image('events-empty.png', '', '25%'))).join('');
-  const shown = profile.visibleEvents;
-  const rest = tiles.slice(shown);
-  return `${image('events-title.png', 'Eventos')}${grid(tiles.slice(0, shown))}${rest.length ? `\n\n${details(`Ver mais ${rest.length} eventos`, `<div>${grid(rest)}</div>`)}` : ''}`;
+  return `${image('events-title.png', 'Eventos: a jornada além do código', `${span * 25}%`)}${tiles.join('')}`;
 }
 
 async function contacts(): Promise<string> {

@@ -8,7 +8,7 @@ O `README.md` e tudo em `assets/minecraft/` são **gerados**. O conteúdo vem de
 
 Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imagem alterada, no tamanho real e a 390px de largura (celular).
 
-- **Novo evento:** `npm run event -- "Nome" foto.jpg https://link-do-post`. Ele entra em primeiro lugar; os `visibleEvents` primeiros ficam à vista e o resto vai para "Ver mais". Se o corte da foto esconder alguém, ponha `"crop": "top"` (ou `bottom`, `left`, `right`, `attention`) no evento.
+- **Novo evento:** `npm run event -- "Nome" foto.jpg https://link-do-post`. Ele entra em primeiro lugar, e a placa do título muda de largura para a parede continuar um retângulo. Se o corte da foto esconder alguém, ponha `"crop": "top"` (ou `bottom`, `left`, `right`, `attention`) no evento.
 - **Nova ferramenta:** `npm run icon -- <slug do simple-icons> "#cor"` e depois inclua `["Nome", "slug"]` em `skills`. Um terceiro argumento, `"#cor"`, preenche os vãos internos do logo (as letras do TypeScript). O ícone está pronto quando dá para reconhecer a marca a 22px sem ler o nome; se não der, retoque o PNG à mão. `python.png` foi retocado: gerar de novo apaga o amarelo.
 - **Texto, trajetória ou contato:** edite `profile.json`. Ao mudar cargo, datas ou stack, atualize também `ai.prompt`, que repete esses fatos para as IAs.
 - **Nova seção:** escreva uma função em `build.ts` que devolva o Markdown e inclua-a na lista `readme`. Escolha um objeto do jogo que já faça o papel do conteúdo: livro para texto, progressos para carreira, inventário para ferramentas, quadros para fotos, placas para links.
