@@ -73,77 +73,71 @@ ${await embed(sky, '')}${stars}<g class="clouds">${clouds}</g>${await embed(land
   return image('header.svg', `${profile.name}, ${profile.role}. ${profile.tagline}. ${profile.splash}`);
 }
 
+/** Shares a row with the commit-craft card, which is 204x86, so this one has the same height. */
+const CARD = { width: 204, height: 86, gap: 10 };
+const share = (pixels: number) => `${((pixels / WIDTH) * 100).toFixed(3)}%`;
+
 async function about(): Promise<string> {
-  const pages = profile.about.map((p: { title: string; text: string }) => ({ ...p, lines: wrap(p.text, 178) }));
-  const height = 48 + Math.max(...pages.map((p: { lines: string[] }) => p.lines.length)) * 11;
-  const c = new Canvas(WIDTH, height).rect(0, 0, WIDTH, height, '#2a1208').rect(2, 2, WIDTH - 4, height - 4, '#5a2d16');
-  pages.forEach((p: { title: string; lines: string[] }, i: number) => {
-    const x = 7 + i * 204;
-    c.rect(x, 7, 202, height - 14, '#fdf6e3');
-    ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(i ? x + k * 3 : x + 199 - k * 3, 7, 3, height - 14, shade));
-    c.text(p.title, x + 13, 16, '#7a2a1a');
-    p.lines.forEach((line, k) => c.text(line, x + 13, 31 + k * 11, '#1c1208'));
-  });
-  c.rect(209, 7, 2, height - 14, '#8d7a50');
+  const { title, text } = profile.about as { title: string; text: string };
+  const [w, h, x] = [WIDTH - CARD.width, CARD.height, CARD.gap];
+  const lines = wrap(text, w - x - 26);
+  if (lines.length > 4) throw new Error(`about.text needs ${lines.length} lines and only 4 fit. Shorten it in profile.json.`);
+  const c = new Canvas(w, h).rect(x, 0, w - x, h, '#2a1208').rect(x + 2, 2, w - x - 4, h - 4, '#5a2d16').rect(x + 6, 6, w - x - 12, h - 12, '#fdf6e3');
+  ['#d2c096', '#e0d0a8', '#ebdfbf', '#f5ebd2'].forEach((shade, k) => c.rect(x + 6 + k, 6, 1, h - 12, shade));
+  c.text(title, x + 14, 14, '#7a2a1a');
+  lines.forEach((line, k) => c.text(line, x + 14, 29 + k * 11, '#1c1208'));
   await save('about.png', await c.png());
-  return image('about.png', profile.about.map((p: { title: string; text: string }) => `${p.title}: ${p.text}`).join(' '));
+  return image('about.png', `${title}: ${text}`, share(w));
 }
 
 async function trajectory(): Promise<string> {
-  const steps = profile.trajectory as { place: string; date: string; role: string; item: string; current?: boolean; special?: boolean }[];
-  const column = Math.floor(396 / steps.length);
-  const c = new Canvas(WIDTH, 124).panel().text('Minha trajetória', 10, 9, '#404040');
-  const inner = new Canvas(WIDTH - 20, 92).tile(await texture('block/deepslate')).rect(0, 0, WIDTH, 92, '#00000070');
-  c.rect(9, 21, WIDTH - 18, 94, '#373737').rect(10, 22, WIDTH - 19, 93, '#ffffff').draw(inner, 10, 22);
-  const center = (i: number) => 12 + Math.round(column * (i + 0.5));
-  c.rect(center(0), 43, center(steps.length - 1) - center(0), 4, '#000000').rect(center(0), 44, center(steps.length - 1) - center(0), 2, '#ffffff');
+  const steps = profile.trajectory as { place: string; role: string; date: string; item: string; current?: boolean; special?: boolean }[];
+  const column = Math.floor(404 / steps.length);
+  const H = 86;
+  const c = new Canvas(WIDTH, H).tile(await texture('block/deepslate')).rect(0, 0, WIDTH, H, '#00000080');
+  c.rect(0, 0, WIDTH, 2, '#000000').rect(0, H - 2, WIDTH, 2, '#000000').rect(0, 0, 2, H, '#000000').rect(WIDTH - 2, 0, 2, H, '#000000');
+  const center = (i: number) => 8 + Math.round(column * (i + 0.5));
+  c.rect(center(0), 21, center(steps.length - 1) - center(0), 4, '#000000').rect(center(0), 22, center(steps.length - 1) - center(0), 2, '#ffffff');
   for (const [i, s] of steps.entries()) {
     const frame = s.special ? 'challenge' : s.current ? 'goal' : 'task';
-    c.draw(await texture(`gui/sprites/advancements/${frame}_frame_obtained`), center(i) - 13, 32).draw(await texture(`item/${s.item}`), center(i) - 8, 37);
-    c.centered(fits(s.place, column - 4, 'the trajectory'), center(i), 62, s.special ? '#ff7bff' : '#ffff55', '#1c1c1c');
-    c.centered(fits(s.date, column - 4, 'the trajectory'), center(i), 74, '#55ffff', '#1c1c1c');
-    const lines = wrap(s.role, column - 4);
-    if (lines.length > 2) throw new Error(`"${s.role}" needs more than two lines in the trajectory. Shorten it in profile.json.`);
-    lines.forEach((line, k) => c.centered(fits(line, column, 'the trajectory'), center(i), 87 + k * 11, '#ffffff', '#1c1c1c'));
+    c.draw(await texture(`gui/sprites/advancements/${frame}_frame_obtained`), center(i) - 13, 10).draw(await texture(`item/${s.item}`), center(i) - 8, 15);
+    [[s.place, s.special ? '#ff7bff' : '#ffff55'], [s.role, '#ffffff'], [s.date, '#a8a8a8']].forEach(([line, color], k) => c.centered(fits(line!, column - 4, 'the trajectory'), center(i), 41 + k * 12, color!, '#1c1c1c'));
   }
   await save('trajectory.png', await c.png());
   return image('trajectory.png', `Trajetória: ${steps.map((s) => `${s.place}, ${s.role}, ${s.date}`).join('; ')}`);
 }
 
 async function skills(): Promise<string> {
-  const rows = profile.skills as { title: string; tools: [name: string, icon: string][] }[];
-  const c = new Canvas(WIDTH, 28 + rows.length * 48).panel().text('Ferramentas', 10, 9, '#404040');
-  for (const [r, row] of rows.entries()) {
-    const y = 22 + r * 48;
-    c.rect(10, y, WIDTH - 20, 1, '#a0a0a0').text(fits(row.title, 76, 'a tool row'), 10, y + 17, '#404040');
-    if (row.tools.length > 4) throw new Error(`"${row.title}" has more than four tools. Move the rest to moreSkills.`);
-    for (const [t, [name, icon]] of row.tools.entries()) {
-      const cx = 130 + t * 80;
-      c.slot(cx - 14, y + 5, 28).draw(await load(await readFile(path(`profile/icons/${icon}.png`))), cx - 11, y + 8);
-      c.centered(fits(name, 76, 'a tool'), cx, y + 36, '#303030');
-    }
+  const tools = profile.skills as [name: string, icon: string][];
+  const COLUMNS = 6;
+  if (tools.length > COLUMNS * 2) throw new Error(`${tools.length} tools are in view and the limit is ${COLUMNS * 2}. Move the rest to moreSkills.`);
+  const c = new Canvas(WIDTH, 14 + Math.ceil(tools.length / COLUMNS) * 48).panel();
+  for (const [i, [name, icon]] of tools.entries()) {
+    const cx = 45 + (i % COLUMNS) * 66;
+    const y = 10 + Math.floor(i / COLUMNS) * 48;
+    c.slot(cx - 14, y, 28).draw(await load(await readFile(path(`profile/icons/${icon}.png`))), cx - 11, y + 3);
+    c.centered(fits(name, 64, 'a tool'), cx, y + 32, '#303030');
   }
   await save('skills.png', await c.png());
-  const more = Object.entries(profile.moreSkills as Record<string, string>).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
-  return `${image('skills.png', rows.map((row) => `${row.title}: ${row.tools.map(([name]) => name).join(', ')}`).join('. '))}\n\n${details('Ver a lista completa', more)}`;
+  return image('skills.png', `Ferramentas: ${tools.map(([name]) => name).join(', ')}`);
 }
 
+const prompt = profile.ai.prompt.join('\n');
 async function askAi(): Promise<string> {
   const dirt = await texture('block/dirt');
   const strip = (w: number, h: number, dx: number, dy: number) => new Canvas(w, h).tile(dirt, dx, dy).rect(0, 0, w, h, '#000000a8');
-  await save('ai-title.png', await strip(WIDTH, 26, 0, 0).centered(`Pergunte a uma IA quem é ${profile.name}`, WIDTH / 2, 11, '#ffffff', '#3f3f3f').png());
-  const prompt = profile.ai.prompt.join('\n');
-  const buttons = await Promise.all((profile.ai.services as [string, string][]).map(async ([name, url], i) => {
-    const left = i % 2 === 0;
-    const x = left ? 30 : 4;
-    const c = strip(210, 32, left ? 0 : 210, 26 + Math.floor(i / 2) * 32);
-    c.rect(x, 3, 176, 22, '#000000').rect(x + 1, 4, 174, 20, '#6f6f6f').rect(x + 1, 4, 174, 1, '#a8a8a8').rect(x + 1, 4, 1, 20, '#a8a8a8').rect(x + 1, 22, 174, 2, '#4b4b4b');
-    c.centered(`Perguntar ao ${name}`, x + 88, 10, '#ffffff', '#3f3f3f');
+  await save('ai-title.png', await strip(WIDTH, 22, 0, 0).centered('Pergunte sobre mim a uma IA', WIDTH / 2, 9, '#ffffff', '#3f3f3f').png());
+  const services = profile.ai.services as [string, string][];
+  const w = WIDTH / services.length;
+  const buttons = await Promise.all(services.map(async ([name, url], i) => {
+    const c = strip(w, 32, i * w, 22);
+    c.rect(5, 2, w - 10, 22, '#000000').rect(6, 3, w - 12, 20, '#6f6f6f').rect(6, 3, w - 12, 1, '#a8a8a8').rect(6, 3, 1, 20, '#a8a8a8').rect(6, 21, w - 12, 2, '#4b4b4b');
+    c.centered(fits(name, w - 18, 'a button'), w / 2, 9, '#ffffff', '#3f3f3f');
     const file = `ai-${name.toLowerCase()}.png`;
     await save(file, await c.png());
-    return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Perguntar ao ${name}`, '50%'));
+    return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Perguntar ao ${name}`, share(w)));
   }));
-  return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`)}${buttons.join('')}\n\n${details('Usa outra IA? Copie a pergunta', `\`\`\`text\n${prompt}\n\`\`\``)}`;
+  return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`)}${buttons.join('')}`;
 }
 
 /** An album that opens, turns its pages and closes by itself: an animated SVG, since a README runs no scripts. */
@@ -213,8 +207,7 @@ async function events(): Promise<string> {
   await save('album.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * 2}" height="${(H + TOP * 2) * 2}" viewBox="0 0 ${WIDTH} ${H + TOP * 2}">
 <style>.s{transform-origin:${SPINE}px 0;animation:${total.toFixed(2)}s linear infinite}.book{animation:slide ${total.toFixed(2)}s linear infinite}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g class="book">${rights.join('')}${lefts.join('')}</g></svg>\n`);
-  const list = all.map((event) => `- [${event.name}](${event.link})`).join('\n');
-  return `${image('album.svg', `Álbum de eventos: ${all.map((event) => event.name).join(', ')}`)}\n\n${details('Abrir o post de cada evento', list)}`;
+  return image('album.svg', `Álbum de eventos: ${all.map((event) => event.name).join(', ')}`);
 }
 
 async function contacts(): Promise<string> {
@@ -232,26 +225,29 @@ async function contacts(): Promise<string> {
   return signs.join('');
 }
 
-const block = async (part: Promise<string>) => {
-  const [first, ...rest] = (await part).split('\n\n');
-  return [`<div align="center">${first}</div>`, ...rest].join('\n\n');
-};
-const user = 'victor-lis-bronzo';
-const readme = [
-  '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
-  await block(header()),
-  `<div align="center">${link(`https://github.com/${user}/commit-craft`, '<img src="./assets/commit-craft.svg" width="100%" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">')}</div>`,
-  await block(about()),
-  await block(trajectory()),
-  await block(skills()),
-  await block(askAi()),
-  await block(events()),
-  details('Mais estatísticas', `<div align="center">
+/** Everything that is not essential, behind one click. */
+function more(): string {
+  const items = (record: Record<string, string>) => Object.entries(record).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
+  return details('Ver mais: sobre mim, ferramentas, posts dos eventos e estatísticas', [
+    '**Sobre mim**', ...profile.about.full,
+    '**Todas as ferramentas**', items(profile.moreSkills),
+    '**Posts dos eventos**', (profile.events as { name: string; link: string }[]).map((event) => `[${event.name}](${event.link})`).join(' | '),
+    '**Pergunta para outras IAs**', `\`\`\`text\n${prompt}\n\`\`\``,
+    '**Estatísticas**', `<div align="center">
 <img src="https://streak-stats.demolab.com/?user=${user}&theme=dark&date_format=j%2Fn%5B%2FY%5D&background=0D1117&hide_border=true&ring=34df8b&fire=34df8b&currStreakLabel=34df8b" width="420" alt="Sequência de contribuições no GitHub">
 <img src="https://raw.githubusercontent.com/${user}/${user}/output/snake.svg" width="800" alt="Cobrinha comendo o gráfico de contribuições">
 <br><img src="https://visitor-badge.laobi.icu/badge?page_id=victor-lis.victor-lis" alt="Contador de visitas">
-</div>`),
-  await block(contacts()),
+</div>`,
+  ].join('\n\n'));
+}
+
+const user = 'victor-lis-bronzo';
+const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
+const blocks = [await header(), card + (await about()), await trajectory(), await skills(), await events(), await askAi(), await contacts()];
+const readme = [
+  '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
+  ...blocks.map((html) => `<div align="center">${html}</div>`),
+  more(),
 ].join('\n\n<br>\n\n');
 await writeFile(path('README.md'), `${readme}\n`);
-console.log(`README.md and ${OUT} are up to date: ${profile.events.length} events, ${profile.skills.flatMap((s: { tools: unknown[] }) => s.tools).length} tools`);
+console.log(`README.md and ${OUT} are up to date: ${profile.events.length} events, ${profile.skills.length} tools`);

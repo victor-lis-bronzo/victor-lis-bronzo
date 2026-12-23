@@ -3,87 +3,25 @@
   "role": "Back-end Developer",
   "tagline": "Node.js, TypeScript, PostgreSQL e IoT",
   "splash": "Problem Solver!",
-  "about": [
-    {
-      "title": "Sobre mim",
-      "text": "Desenvolvedor back-end, focado em integrações, IoT (MQTT e ESP32) e CI/CD. Quando o projeto pede, vou até as telas com React e Next.js."
-    },
-    {
-      "title": "Por onde passei",
-      "text": "Na Star Seg: controle de acesso, armários inteligentes e dispositivos de emergência. Na Waywize (Austrália): plataforma com IA, em inglês."
-    }
-  ],
+  "about": {
+    "title": "Sobre mim",
+    "text": "Back-end de integrações, IoT e CI/CD. Controle de acesso e armários inteligentes na Star Seg. Produto com IA na Waywize (Austrália).",
+    "full": [
+      "Desenvolvedor **back-end**, trabalhando principalmente com **Node.js**, **TypeScript** e **PostgreSQL**, em integrações, **IoT (MQTT e ESP32)** e CI/CD. Quando o projeto pede, vou até as telas com **React** e **Next.js**.",
+      "Na **StarSeg**, atuo em sistemas de controle de acesso, armários inteligentes e dispositivos de emergência. Na **Waywize** (Austrália), trabalhei em inglês em uma plataforma com IA, com **Python (FastAPI)** e React.",
+      "Formado em Desenvolvimento de Sistemas pela Etec, com [TCC](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) em Arduino, e atualmente cursando Análise e Desenvolvimento de Sistemas no IFSP."
+    ]
+  },
   "trajectory": [
-    {
-      "place": "Etec",
-      "date": "2022-2024",
-      "role": "Técnico em Sistemas",
-      "item": "book"
-    },
-    {
-      "place": "Freelancer",
-      "date": "2023-2025",
-      "role": "Software de ponta a ponta",
-      "item": "iron_pickaxe"
-    },
-    {
-      "place": "Star Seg",
-      "date": "2025-hoje",
-      "role": "Desenvolvedor Júnior",
-      "item": "redstone",
-      "current": true
-    },
-    {
-      "place": "IFSP",
-      "date": "2025-2027",
-      "role": "Análise e Des. de Sistemas",
-      "item": "enchanted_book"
-    },
-    {
-      "place": "Waywize",
-      "date": "2026",
-      "role": "Software Engineer",
-      "item": "compass_00",
-      "special": true
-    }
+    { "place": "Etec", "role": "Técnico", "date": "2022-2024", "item": "book" },
+    { "place": "Freelancer", "role": "Autônomo", "date": "2023-2025", "item": "iron_pickaxe" },
+    { "place": "Star Seg", "role": "Dev Júnior", "date": "2025-hoje", "item": "redstone", "current": true },
+    { "place": "IFSP", "role": "Faculdade", "date": "2025-2027", "item": "enchanted_book" },
+    { "place": "Waywize", "role": "Engineer", "date": "2026", "item": "compass_00", "special": true }
   ],
   "skills": [
-    {
-      "title": "Back-end",
-      "tools": [
-        ["TypeScript", "typescript"],
-        ["Node.js", "nodedotjs"],
-        ["NestJS", "nestjs"],
-        ["Fastify", "fastify"]
-      ]
-    },
-    {
-      "title": "Dados",
-      "tools": [
-        ["PostgreSQL", "postgresql"],
-        ["Prisma", "prisma"],
-        ["Redis", "redis"],
-        ["Supabase", "supabase"]
-      ]
-    },
-    {
-      "title": "IoT e infra",
-      "tools": [
-        ["ESP32", "espressif"],
-        ["MQTT", "mqtt"],
-        ["Docker", "docker"],
-        ["Actions", "githubactions"]
-      ]
-    },
-    {
-      "title": "Também uso",
-      "tools": [
-        ["Python", "python"],
-        ["React", "react"],
-        ["Next.js", "nextdotjs"],
-        ["Tailwind", "tailwindcss"]
-      ]
-    }
+    ["TypeScript", "typescript"], ["Node.js", "nodedotjs"], ["NestJS", "nestjs"], ["Fastify", "fastify"], ["PostgreSQL", "postgresql"], ["Prisma", "prisma"],
+    ["Redis", "redis"], ["Docker", "docker"], ["ESP32", "espressif"], ["MQTT", "mqtt"], ["Python", "python"], ["React", "react"]
   ],
   "moreSkills": {
     "Linguagens": "JavaScript, TypeScript, Python, C",
