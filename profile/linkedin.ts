@@ -7,10 +7,11 @@ if (!process.argv[2]) throw new Error('Say where to save: npm run linkedin -- <f
 const out = resolve(process.argv[2]);
 const [W, H] = [396, 99];
 /**
- * LinkedIn's round photo with its white border, in canvas pixels. Measured on the owner's profile at two window sizes.
- * Another layout shows it smaller and lower (48, 96.5, radius 36), and phones show it larger.
+ * LinkedIn's round photo with its white border, in canvas pixels, measured on the owner's profile. It sits at x 52, but
+ * LinkedIn stretches the cover and moves it about 0.7 to the left, so the drawing is moved to the right to match.
+ * Another layout shows the photo smaller and lower (48, 96.5, radius 36), and phones show it larger.
  */
-const PHOTO = { x: 51.8, y: 90.8, radius: 39.8 };
+const PHOTO = { x: 52.5, y: 91, radius: 40 };
 const icon = (name: string) => load(new URL(`icons/${name}.png`, import.meta.url).pathname);
 
 await loadFont();
