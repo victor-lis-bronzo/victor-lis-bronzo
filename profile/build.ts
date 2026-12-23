@@ -123,21 +123,23 @@ async function skills(): Promise<string> {
 }
 
 const prompt = profile.ai.prompt.join('\n');
+/** The ground under the contact signs: a label and one button per AI, in a single row. */
 async function askAi(): Promise<string> {
   const dirt = await texture('block/dirt');
-  const strip = (w: number, h: number, dx: number, dy: number) => new Canvas(w, h).tile(dirt, dx, dy).rect(0, 0, w, h, '#000000a8');
-  await save('ai-title.png', await strip(WIDTH, 22, 0, 0).centered('Pergunte sobre mim a uma IA', WIDTH / 2, 9, '#ffffff', '#3f3f3f').png());
+  const [H, LABEL] = [28, 120];
+  const ground = (w: number, dx: number) => new Canvas(w, H).tile(dirt, dx, 0).rect(0, 0, w, H, '#00000090');
+  await save('ai-title.png', await ground(LABEL, 0).text(fits('Pergunte a uma IA', LABEL - 12, 'the label'), 10, 10, '#ffffff', '#2a2a2a').png());
   const services = profile.ai.services as [string, string][];
-  const w = WIDTH / services.length;
+  const w = (WIDTH - LABEL) / services.length;
   const buttons = await Promise.all(services.map(async ([name, url], i) => {
-    const c = strip(w, 32, i * w, 22);
-    c.rect(5, 2, w - 10, 22, '#000000').rect(6, 3, w - 12, 20, '#6f6f6f').rect(6, 3, w - 12, 1, '#a8a8a8').rect(6, 3, 1, 20, '#a8a8a8').rect(6, 21, w - 12, 2, '#4b4b4b');
-    c.centered(fits(name, w - 18, 'a button'), w / 2, 9, '#ffffff', '#3f3f3f');
+    const c = ground(w, LABEL + i * w);
+    c.rect(2, 4, w - 6, 20, '#000000').rect(3, 5, w - 8, 18, '#6f6f6f').rect(3, 5, w - 8, 1, '#a8a8a8').rect(3, 5, 1, 18, '#a8a8a8').rect(3, 21, w - 8, 2, '#4b4b4b');
+    c.centered(fits(name, w - 14, 'a button'), w / 2 - 1, 10, '#ffffff', '#3f3f3f');
     const file = `ai-${name.toLowerCase()}.png`;
     await save(file, await c.png());
     return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Perguntar ao ${name}`, share(w)));
   }));
-  return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`)}${buttons.join('')}`;
+  return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`, share(LABEL))}${buttons.join('')}`;
 }
 
 /** An album that opens, turns its pages and closes by itself: an animated SVG, since a README runs no scripts. */
@@ -213,11 +215,11 @@ async function events(): Promise<string> {
 async function contacts(): Promise<string> {
   const [planks, grass] = [await texture('block/oak_planks'), await texture('block/grass_block_side')];
   const signs = await Promise.all((profile.contacts as { title: string; text: string; link: string }[]).map(async (sign, i) => {
-    const c = new Canvas(140, 84);
-    c.rect(65, 50, 10, 20, '#3e2a12').rect(66, 50, 8, 20, '#8f7243');
-    c.rect(2, 2, 136, 50, '#3e2a12').draw(new Canvas(132, 46).tile(planks), 4, 4);
-    c.centered(sign.title, 70, 12, '#1b1206', '', textWidth(sign.title) * 2 <= 128 ? 2 : 1).centered(fits(sign.text, 112, 'a sign'), 70, 36, '#1b1206');
-    for (let x = -((i * 140) % 16); x < 140; x += 16) c.draw(grass, x, 68);
+    const c = new Canvas(140, 48);
+    c.rect(65, 24, 10, 10, '#3e2a12').rect(66, 24, 8, 10, '#8f7243');
+    c.rect(2, 0, 136, 26, '#3e2a12').draw(new Canvas(132, 22).tile(planks), 4, 2);
+    c.centered(sign.title, 70, 6, '#1b1206', '', textWidth(sign.title) * 2 <= 128 ? 2 : 1);
+    for (let x = -((i * 140) % 16); x < 140; x += 16) c.draw(grass, x, 32);
     const file = `contact-${i + 1}.png`;
     await save(file, await c.png());
     return link(sign.link, image(file, `${sign.title}: ${sign.text}`, '33.333%'));
@@ -228,7 +230,7 @@ async function contacts(): Promise<string> {
 /** Everything that is not essential, behind one click. */
 function more(): string {
   const items = (record: Record<string, string>) => Object.entries(record).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
-  return details('Ver mais: sobre mim, ferramentas, posts dos eventos e estatísticas', [
+  return details('Ver mais', [
     '**Sobre mim**', ...profile.about.full,
     '**Todas as ferramentas**', items(profile.moreSkills),
     '**Posts dos eventos**', (profile.events as { name: string; link: string }[]).map((event) => `[${event.name}](${event.link})`).join(' | '),
@@ -243,7 +245,7 @@ function more(): string {
 
 const user = 'victor-lis-bronzo';
 const card = link(`https://github.com/${user}/commit-craft`, `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`);
-const blocks = [await header(), card + (await about()), await trajectory(), await skills(), await events(), await askAi(), await contacts()];
+const blocks = [await header(), card + (await about()), await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
 const readme = [
   '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
   ...blocks.map((html) => `<div align="center">${html}</div>`),

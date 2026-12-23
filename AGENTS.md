@@ -16,6 +16,7 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 ## Regras do visual
 
 - **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, 4 linhas de "Sobre mim" e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
+- **O rodapé é uma cena só.** Placas de contato na grama e botões de IA na terra logo abaixo, sem espaço entre as duas linhas. O `text` de cada contato aparece só no `alt`.
 - **Marca real, estilo do jogo.** Ferramentas usam o próprio logo em pixel art. Itens do Minecraft representando ferramentas foram testados e rejeitados: ninguém entende que redstone é Redis.
 - **Uma grade de pixels.** Tudo é desenhado em um `Canvas` de 420px de largura e ampliado 4x. Texto usa a fonte do jogo em tamanho inteiro (1 ou 2). Só as fotos têm resolução maior.
 - **Texto que não cabe quebra o build.** Encurte o texto; o limite protege a moldura.
