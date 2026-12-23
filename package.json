@@ -1,0 +1,16 @@
+{
+  "name": "victor-lis-bronzo-profile",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node profile/build.ts",
+    "event": "node profile/event.ts",
+    "icon": "node profile/icon.ts"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
