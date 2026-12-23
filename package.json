@@ -8,7 +8,8 @@
   "scripts": {
     "build": "node profile/build.ts",
     "event": "node profile/event.ts",
-    "icon": "node profile/icon.ts"
+    "icon": "node profile/icon.ts",
+    "linkedin": "node profile/linkedin.ts"
   },
   "devDependencies": {
     "sharp": "^0.35.6"
