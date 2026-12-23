@@ -15,11 +15,12 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 
 ## Regras do visual
 
-- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, as duas páginas de "Sobre mim" (até 6 linhas cada) e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
+- **Essencial à vista, resto recolhido.** Um recrutador lê a página em segundos. À vista ficam 12 ferramentas, as duas páginas de "Sobre mim" e 3 linhas curtas por etapa da trajetória. Todo o resto vai no único "Ver mais", no fim da página. O dono pediu "a cara do Mine, mas clean": para algo entrar à vista, algo sai.
 - **O rodapé é uma cena só.** Duas placas pequenas e, entre elas, um mural de madeira com o card do commit-craft; botões de IA na terra. O `text` de cada contato aparece só no `alt`.
-- **"Sobre mim" lidera, commit-craft é detalhe.** O livro vem logo após o topo e conta histórias concretas ("faltava leitor para testar? criei um emulador"). Uma versão com resumo de currículo foi rejeitada como "sem alma". Todo fato precisa ser verdadeiro e verificável nos repositórios ou com o dono. O tom aprovado é direto e confiante, com perguntas curtas e respostas concretas. Cada página abre com um quadro (foto ou item do jogo), título e etiqueta; o texto vem inteiro embaixo, sempre na mesma margem. Texto contornando a foto foi testado e rejeitado.
+- **"Sobre mim" lidera, commit-craft é detalhe.** O livro vem logo após o topo e conta histórias concretas ("faltava leitor para testar? criei um emulador"). Uma versão com resumo de currículo foi rejeitada como "sem alma". Todo fato precisa ser verdadeiro e verificável nos repositórios ou com o dono. O tom aprovado é direto e confiante, com perguntas curtas e respostas concretas. Cada página abre com um quadro pequeno (foto ou item do jogo), título e etiqueta.
+- **O livro se lê de relance.** Fonte de pixel cansa em parágrafo longo: use frases curtas, ou pares `["pergunta", "resposta"]` de uma linha cada, com no máximo 6 linhas por página. Confira se as quebras caem em pausas naturais e, se não caírem, mude a frase. Parágrafo corrido de 6 linhas e texto contornando a foto foram testados e rejeitados.
 - **Marca real, estilo do jogo.** Ferramentas usam o próprio logo em pixel art. Itens do Minecraft representando ferramentas foram testados e rejeitados: ninguém entende que redstone é Redis.
-- **Uma grade de pixels.** Tudo é desenhado em um `Canvas` de 420px de largura e ampliado 4x. Texto usa a fonte do jogo em tamanho inteiro (1 ou 2). Só as fotos têm resolução maior.
+- **Uma grade de pixels.** Tudo é desenhado em um `Canvas` de 420px de largura e ampliado 4x. A exceção é o livro, com 380px, para a letra sair maior. Texto usa a fonte do jogo em tamanho inteiro (1 ou 2). Só as fotos têm resolução maior.
 - **Texto que não cabe quebra o build.** Encurte o texto; o limite protege a moldura.
 - **Toda imagem com informação tem `alt`** com o mesmo conteúdo, porque leitores de tela e buscas não leem a imagem.
 

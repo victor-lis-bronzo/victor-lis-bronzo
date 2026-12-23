@@ -58,6 +58,14 @@ export function wrap(s: string, width: number): string[] {
   return lines;
 }
 
+/** Wraps into lines of similar length, so a paragraph never ends in one lonely word. */
+export function balance(s: string, width: number): string[] {
+  const { length } = wrap(s, width);
+  let narrow = width;
+  while (narrow > 20 && wrap(s, narrow - 1).length === length && Math.max(...wrap(s, narrow - 1).map(textWidth)) <= width) narrow--;
+  return wrap(s, narrow);
+}
+
 const parse = (color: string) => [1, 3, 5, 7].map((i) => (i < color.length ? parseInt(color.slice(i, i + 2), 16) : 255));
 
 export class Canvas implements Picture {
