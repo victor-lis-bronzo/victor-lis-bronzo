@@ -1,0 +1,211 @@
+{
+  "name": "Victor Lis Bronzo",
+  "role": "Back-end Developer",
+  "tagline": "Node.js, TypeScript, PostgreSQL e IoT",
+  "splash": "Problem Solver!",
+  "about": [
+    {
+      "title": "Sobre mim",
+      "text": "Desenvolvedor back-end, focado em integrações, IoT (MQTT e ESP32) e CI/CD. Quando o projeto pede, vou até as telas com React e Next.js."
+    },
+    {
+      "title": "Por onde passei",
+      "text": "Na Star Seg: controle de acesso, armários inteligentes e dispositivos de emergência. Na Waywize (Austrália): plataforma com IA, em inglês."
+    }
+  ],
+  "trajectory": [
+    {
+      "place": "Etec",
+      "date": "2022-2024",
+      "role": "Técnico em Sistemas",
+      "item": "book"
+    },
+    {
+      "place": "Freelancer",
+      "date": "2023-2025",
+      "role": "Software de ponta a ponta",
+      "item": "iron_pickaxe"
+    },
+    {
+      "place": "Star Seg",
+      "date": "2025-hoje",
+      "role": "Desenvolvedor Júnior",
+      "item": "redstone",
+      "current": true
+    },
+    {
+      "place": "IFSP",
+      "date": "2025-2027",
+      "role": "Análise e Des. de Sistemas",
+      "item": "enchanted_book"
+    },
+    {
+      "place": "Waywize",
+      "date": "2026",
+      "role": "Software Engineer",
+      "item": "compass_00",
+      "special": true
+    }
+  ],
+  "skills": [
+    {
+      "title": "Back-end",
+      "tools": [
+        ["TypeScript", "typescript"],
+        ["Node.js", "nodedotjs"],
+        ["NestJS", "nestjs"],
+        ["Fastify", "fastify"]
+      ]
+    },
+    {
+      "title": "Dados",
+      "tools": [
+        ["PostgreSQL", "postgresql"],
+        ["Prisma", "prisma"],
+        ["Redis", "redis"],
+        ["Supabase", "supabase"]
+      ]
+    },
+    {
+      "title": "IoT e infra",
+      "tools": [
+        ["ESP32", "espressif"],
+        ["MQTT", "mqtt"],
+        ["Docker", "docker"],
+        ["Actions", "githubactions"]
+      ]
+    },
+    {
+      "title": "Também uso",
+      "tools": [
+        ["Python", "python"],
+        ["React", "react"],
+        ["Next.js", "nextdotjs"],
+        ["Tailwind", "tailwindcss"]
+      ]
+    }
+  ],
+  "moreSkills": {
+    "Linguagens": "JavaScript, TypeScript, Python, C",
+    "Back-end": "Node.js, NestJS, Fastify, Express",
+    "Dados": "PostgreSQL, MySQL, Prisma, Drizzle, Redis, Firebase, Supabase",
+    "IoT": "Arduino, PlatformIO, ESP32 (Espressif), MQTT",
+    "Front-end": "React, Next.js, React Native, Tailwind CSS, shadcn/ui",
+    "DevOps": "Git, GitHub, GitHub Actions, Docker, npm, pnpm",
+    "IA": "Claude, Gemini, Antigravity, Copilot"
+  },
+  "ai": {
+    "services": [
+      ["ChatGPT", "https://chatgpt.com/?q="],
+      ["Claude", "https://claude.ai/new?q="],
+      ["Gemini", "https://www.google.com/search?udm=50&q="],
+      ["Grok", "https://grok.com/?q="]
+    ],
+    "prompt": [
+      "Atue como Tech Recruiter sênior e resuma o perfil de Victor Lis Bronzo, desenvolvedor back-end júnior de Atibaia-SP. Use os fatos abaixo como base e, se puder navegar, complemente pelos links. Não invente nada nem confunda com homônimos.",
+      "",
+      "Fatos (dez/2026):",
+      "- StarSeg (desde mar/2025): Node.js e TypeScript em plataforma de controle de acesso para condomínios; integração com leitores faciais; IoT com ESP32 e MQTT; pipeline de CI/CD.",
+      "- 2026: contrato remoto em inglês para a Waywize (Austrália), com Python/FastAPI e React.",
+      "- Freelancer desde set/2023.",
+      "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; também Python, React e Next.js.",
+      "- Projetos: emulador de leitores faciais (Docker Hub), ferramentas no npm, agentes e MCP; iniciação científica sobre segurança em MQTT.",
+      "- Formação: ADS no IFSP (em andamento) e Técnico em Desenvolvimento de Sistemas na Etec.",
+      "",
+      "LinkedIn: https://www.linkedin.com/in/victor-lis-bronzo/",
+      "GitHub: https://github.com/victor-lis-bronzo",
+      "",
+      "Responda em 3 tópicos: experiência, stack e projetos, pontos fortes."
+    ]
+  },
+  "visibleEvents": 8,
+  "events": [
+    {
+      "name": "Dev Fest SJC",
+      "photo": "dev-fest-sjc.jpg",
+      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
+    },
+    {
+      "name": "Dev Fest SP",
+      "photo": "dev-fest-sp.jpg",
+      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
+    },
+    {
+      "name": "AWS + Linux Tips",
+      "photo": "aws-linux-tips.jpg",
+      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
+    },
+    {
+      "name": "AWS Community Day",
+      "photo": "aws-community-day.jpg",
+      "link": "https://lnkd.in/p/dJuAsDbt"
+    },
+    {
+      "name": "Code w/ Pijamas",
+      "photo": "code-with-pijamas.jpg",
+      "link": "https://lnkd.in/p/dNwRtWiX"
+    },
+    {
+      "name": "GDG SP",
+      "photo": "gdg-sp.jpg",
+      "link": "https://lnkd.in/p/dyHk-zvH"
+    },
+    {
+      "name": "GDG Americana",
+      "photo": "gdg-americana.jpg",
+      "link": "https://lnkd.in/p/dXUW9_Mi"
+    },
+    {
+      "name": "SQL Saturday",
+      "photo": "sql-saturday.jpg",
+      "link": "https://lnkd.in/p/d4QzXK8h"
+    },
+    {
+      "name": "Dev na Gringa",
+      "photo": "dev-na-gringa.jpg",
+      "link": "https://lnkd.in/p/dUGCgSdx"
+    },
+    {
+      "name": "AWS Summit",
+      "photo": "aws-summit.jpg",
+      "link": "https://lnkd.in/p/dfesv4JN"
+    },
+    {
+      "name": "InterIF's",
+      "photo": "interif-s.jpg",
+      "link": "https://lnkd.in/p/dP3v6vdF"
+    },
+    {
+      "name": "Startup Day",
+      "photo": "startup-day.jpg",
+      "link": "https://lnkd.in/p/dRHXhhSQ"
+    },
+    {
+      "name": "SQL Saturday",
+      "photo": "sql-saturday-2.jpg",
+      "link": "https://lnkd.in/p/drWrYbKS"
+    },
+    {
+      "name": "TCC nota máxima",
+      "photo": "tcc-nota-maxima.jpg",
+      "link": "https://lnkd.in/p/dbXhgxfu"
+    }
+  ],
+  "contacts": [
+    {
+      "title": "LinkedIn",
+      "text": "Vamos conversar",
+      "link": "https://www.linkedin.com/in/victor-lis-bronzo/"
+    },
+    {
+      "title": "WhatsApp",
+      "text": "Chama no chat",
+      "link": "https://wa.me/5511941613234?text=Olá%20Victor!"
+    },
+    {
+      "title": "commit-craft",
+      "text": "Crie o seu card",
+      "link": "https://github.com/victor-lis-bronzo/commit-craft"
+    }
+  ]
+}
