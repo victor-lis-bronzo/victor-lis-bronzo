@@ -48,11 +48,13 @@ export function textWidth(s: string): number {
   }, -1);
 }
 
-export function wrap(s: string, width: number): string[] {
+/** The width may depend on the line, for text that flows around a picture. */
+export function wrap(s: string, width: number | ((line: number) => number)): string[] {
+  const room = typeof width === 'number' ? () => width : width;
   const lines: string[] = [];
   for (const word of s.split(' ')) {
     const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
-    if (lines.length && textWidth(longer) <= width) lines[lines.length - 1] = longer;
+    if (lines.length && textWidth(longer) <= room(lines.length - 1)) lines[lines.length - 1] = longer;
     else lines.push(word);
   }
   return lines;
