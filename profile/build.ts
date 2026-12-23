@@ -297,10 +297,12 @@ const readme = [
   ...blocks.map((html) => `<div align="center">${html}</div>`),
   more(),
 ].join('\n\n<br>\n\n').replace(/<br>\n\n(?=<div align="center"><img [^>]*wall-top)/, '');
+// A changed image gets a new file name. GitHub serves images by path from a cache and ignores ?v=, so only
+// the name keeps visitors from seeing old and new images mixed.
+const versions = new Map([...files].map(([name, data]) => [name, name.replace(/(\.\w+)$/, `.${createHash('sha256').update(data).digest('hex').slice(0, 8)}$1`)]));
+const versioned = readme.replace(/(\.\/assets\/minecraft\/)([^"]+)/g, (_, folder, name) => folder + versions.get(name)!);
 await rm(path(OUT), { recursive: true, force: true });
 await mkdir(path(OUT), { recursive: true });
-for (const [name, data] of files) await writeFile(path(`${OUT}/${name}`), data);
-// A changed image gets a new address, so nobody sees old and new ones mixed from a cache.
-const versioned = readme.replace(/\.\/assets\/minecraft\/([^"]+)/g, (address, name) => `${address}?v=${createHash('sha256').update(files.get(name)!).digest('hex').slice(0, 8)}`);
+for (const [name, data] of files) await writeFile(path(`${OUT}/${versions.get(name)!}`), data);
 await writeFile(path('README.md'), `${versioned}\n`);
 console.log(`README.md and ${OUT} are up to date: ${profile.events.length} events, ${profile.skills.length} tools`);

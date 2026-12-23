@@ -30,7 +30,7 @@ Todas terminam do mesmo jeito: `npm run build` passa e você **olhou** cada imag
 - SVG não carrega fontes nem imagens externas: tudo vai embutido. Animação só com CSS, e com `prefers-reduced-motion` a imagem parada precisa fazer sentido sozinha.
 - O card do commit-craft tem 204x86, muda todo dia e entra na metade do tamanho, onde os pixels continuam nítidos. O README não sobrepõe imagens, então o mural é montado em pedaços em volta dele. Se o card mudar de proporção, ajuste `CARD` em `build.ts`.
 - Cada linha de imagens tem no mínimo 24px na tela, senão aparece uma fresta embaixo. No celular isso são 30 pixels do `Canvas` (`ROW_MIN`).
-- O endereço de cada imagem leva `?v=` com o hash do conteúdo, para o cache não misturar versões.
+- O nome de cada imagem leva o hash do conteúdo. O GitHub guarda imagens em cache pelo caminho e ignora `?v=`; sem isso, visitantes veem pedaços novos e antigos misturados.
 
 ## Privacidade
 
