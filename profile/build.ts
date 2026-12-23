@@ -57,9 +57,7 @@ async function header(): Promise<string> {
   const name = profile.name.toUpperCase();
   const size = Math.floor(392 / textWidth(name));
   const x = Math.round((WIDTH - textWidth(name) * size) / 2);
-  for (let e = 5; e > 0; e--) land.text(name, x, 26 + e, e === 5 ? '#0b0b0b' : '#3c3c42', '', size);
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]] as const) land.text(name, x + dx, 26 + dy, '#0b0b0b', '', size);
-  land.text(name, x, 26, '#f2f2f5', '', size);
+  land.title(name, x, 26, size, 5);
   land.centered(profile.role, WIDTH / 2, 84, '#ffffff', '#2a2a2a', 2).centered(profile.tagline, WIDTH / 2, 106, '#ffffff', '#2a2a2a');
 
   const splash = new Canvas(textWidth(profile.splash) + 2, 11).text(profile.splash, 0, 0, '#ffff55', '#3f3f15');

@@ -2,7 +2,7 @@
 
 <br>
 
-<div align="center"><img src="./assets/minecraft/header.d3e236f7.svg" width="100%" align="top" alt="Victor Lis Bronzo, Back-end Developer. Node.js, TypeScript, PostgreSQL and IoT. Problem Solver!"></div>
+<div align="center"><img src="./assets/minecraft/header.5a811c82.svg" width="100%" align="top" alt="Victor Lis Bronzo, Back-end Developer. Node.js, TypeScript, PostgreSQL and IoT. Problem Solver!"></div>
 
 <br>
 

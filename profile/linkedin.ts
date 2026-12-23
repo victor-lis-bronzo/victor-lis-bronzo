@@ -12,17 +12,6 @@ const icon = (name: string) => load(new URL(`icons/${name}.png`, import.meta.url
 
 await loadFont();
 
-/** Raised letters. The gray side shows only below them: inside, it would close the notch that tells an R from an A. */
-function title(c: Canvas, s: string, x: number, y: number, size: number, depth = 3) {
-  for (let e = depth; e > 0; e--) c.text(s, x, y + e, '#0b0b0b', '', size);
-  const side = new Canvas(textWidth(s) * size, 7 * size + depth);
-  for (let e = depth - 1; e > 0; e--) side.text(s, 0, e, '#5a5a62', '', size);
-  side.data.fill(0, 0, side.width * 7 * size * 4);
-  c.draw(side, x, y);
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]] as const) c.text(s, x + dx, y + dy, '#0b0b0b', '', size);
-  c.text(s, x, y, '#f2f2f5', '', size);
-}
-
 /** The README's sunset, with the tools in the game's hotbar. */
 async function landscape(): Promise<Canvas> {
   const c = new Canvas(W, H);
@@ -40,7 +29,7 @@ async function landscape(): Promise<Canvas> {
   c.draw(poppy!, 6 * 16, 67).draw(dandelion!, 7 * 16, 67);
 
   const name = 'VICTOR LIS BRONZO';
-  title(c, name, Math.round((W - textWidth(name) * 3) / 2), 5, 3);
+  c.title(name, Math.round((W - textWidth(name) * 3) / 2), 5, 3);
   c.centered('Back-end Developer | IoT', W / 2, 32, '#ffffff', '#2a2a2a', 2);
   // The game's hotbar, with slots large enough for the README's tool icons.
   const tools = ['nodedotjs', 'typescript', 'nestjs', 'postgresql', 'redis', 'docker', 'mqtt', 'python'];
@@ -61,7 +50,7 @@ async function wall(): Promise<Canvas> {
   c.text('TECH STACK', 28, 7, '#ffff55', '#3f3f15', 2);
   c.text('Node.js, TypeScript, PostgreSQL', 28, 25, '#ffffff', '#2a2a2a').text('Docker, CI/CD, IoT (MQTT)', 28, 36, '#ffffff', '#2a2a2a');
   const right = (s: string, size: number) => W - 14 - textWidth(s) * size;
-  title(c, 'VICTOR', right('VICTOR', 3), 8, 3);
+  c.title('VICTOR', right('VICTOR', 3), 8, 3);
   c.text('LIS BRONZO', right('LIS BRONZO', 2), 38, '#ff7bff', '#3f1e3f', 2);
   c.text('Back-end Developer', right('Back-end Developer', 2), 70, '#ffffff', '#2a2a2a', 2);
   return c;
