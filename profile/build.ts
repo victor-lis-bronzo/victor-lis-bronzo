@@ -121,8 +121,31 @@ async function about(): Promise<string> {
   return image('about.webp', pages.map((page) => `${page.title} (${page.label}): ${page.text.flat().join(' ')}`).join(' '));
 }
 
+/** Clickable cards drawn as the game's item tooltips: the proof behind the book, one link each. */
+async function projects(): Promise<string> {
+  const list = profile.projects as { name: string; item: string; text: string; link: string }[];
+  const w = WIDTH / list.length;
+  const [WIDE, ROWS] = [w - 52, 3];
+  const cards = await Promise.all(list.map(async (project, i) => {
+    const lines = wrap(project.text, WIDE);
+    if (lines.length > ROWS) throw new Error(`"${project.name}" needs ${lines.length} lines and only ${ROWS} fit. Shorten it in profile.json.`);
+    const H = 41 + ROWS * 11;
+    const c = new Canvas(w, H);
+    const [x, width] = [i === 0 ? 0 : 4, w - 4];
+    c.rect(x, 0, width, H, '#000000').rect(x + 1, 1, width - 2, H - 2, '#5000ff').rect(x + 2, 2, width - 4, H - 4, '#160a1e');
+    c.slot(x + 8, 9, 22).draw(await texture(`item/${project.item}`), x + 11, 12);
+    c.text(fits(project.name, WIDE, 'a project card'), x + 38, 10, '#55ffff', '#153f3f');
+    lines.forEach((line, k) => c.text(line, x + 38, 23 + k * 11, '#e0e0e0'));
+    c.text('View on GitHub >', x + 38, H - 14, '#ffff55', '#3f3f15');
+    const file = `project-${i + 1}.png`;
+    await save(file, await c.png());
+    return link(project.link, image(file, `${project.name}: ${project.text}`, share(w)));
+  }));
+  return cards.join('');
+}
+
 async function trajectory(): Promise<string> {
-  const steps = profile.trajectory as { place: string; role: string; date: string; item: string; current?: boolean; special?: boolean }[];
+  const steps = profile.trajectory as { place: string; role: string; date: string; item: string; current?: boolean }[];
   const column = Math.floor(404 / steps.length);
   const H = 86;
   const c = new Canvas(WIDTH, H).tile(await texture('block/deepslate')).rect(0, 0, WIDTH, H, '#00000080');
@@ -130,12 +153,12 @@ async function trajectory(): Promise<string> {
   const center = (i: number) => 8 + Math.round(column * (i + 0.5));
   c.rect(center(0), 21, center(steps.length - 1) - center(0), 4, '#000000').rect(center(0), 22, center(steps.length - 1) - center(0), 2, '#ffffff');
   for (const [i, s] of steps.entries()) {
-    const frame = s.special ? 'challenge' : s.current ? 'goal' : 'task';
+    const frame = s.current ? 'challenge' : 'task';
     c.draw(await texture(`gui/sprites/advancements/${frame}_frame_obtained`), center(i) - 13, 10).draw(await texture(`item/${s.item}`), center(i) - 8, 15);
-    [[s.place, s.special ? '#ff7bff' : '#ffff55'], [s.role, '#ffffff'], [s.date, '#a8a8a8']].forEach(([line, color], k) => c.centered(fits(line!, column - 4, 'the trajectory'), center(i), 41 + k * 12, color!, '#1c1c1c'));
+    [[s.place, s.current ? '#55ff55' : '#ffff55'], [s.role, '#ffffff'], [s.date, '#a8a8a8']].forEach(([line, color], k) => c.centered(fits(line!, column - 4, 'the trajectory'), center(i), 41 + k * 12, color!, '#1c1c1c'));
   }
   await save('trajectory.png', await c.png());
-  return image('trajectory.png', `Trajetória: ${steps.map((s) => `${s.place}, ${s.role}, ${s.date}`).join('; ')}`);
+  return image('trajectory.png', `Career: ${steps.map((s) => `${s.place}, ${s.role}, ${s.date}`).join('; ')}`);
 }
 
 async function skills(): Promise<string> {
@@ -150,7 +173,7 @@ async function skills(): Promise<string> {
     c.centered(fits(name, 64, 'a tool'), cx, y + 32, '#303030');
   }
   await save('skills.png', await c.png());
-  return image('skills.png', `Ferramentas: ${tools.map(([name]) => name).join(', ')}`);
+  return image('skills.png', `Tools: ${tools.map(([name]) => name).join(', ')}`);
 }
 
 const prompt = profile.ai.prompt.join('\n');
@@ -159,7 +182,7 @@ async function askAi(): Promise<string> {
   const dirt = await texture('block/dirt');
   const [H, LABEL] = [ROW_MIN, 120];
   const ground = (w: number, dx: number) => new Canvas(w, H).tile(dirt, dx, 5).rect(0, 0, w, H, '#00000090');
-  await save('ai-title.png', await ground(LABEL, 0).text(fits('Pergunte a uma IA', LABEL - 12, 'the label'), 10, 10, '#ffffff', '#2a2a2a').png());
+  await save('ai-title.png', await ground(LABEL, 0).text(fits('Ask an AI about me', LABEL - 12, 'the label'), 10, 10, '#ffffff', '#2a2a2a').png());
   const services = profile.ai.services as [string, string][];
   const w = (WIDTH - LABEL) / services.length;
   const buttons = await Promise.all(services.map(async ([name, url], i) => {
@@ -168,14 +191,14 @@ async function askAi(): Promise<string> {
     c.centered(fits(name, w - 14, 'a button'), w / 2 - 1, 10, '#ffffff', '#3f3f3f');
     const file = `ai-${name.toLowerCase()}.png`;
     await save(file, await c.png());
-    return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Perguntar ao ${name}`, share(w)));
+    return link(url + encodeURIComponent(prompt).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`), image(file, `Ask ${name}`, share(w)));
   }));
-  return `${image('ai-title.png', `Pergunte a uma IA quem é ${profile.name}`, share(LABEL))}${buttons.join('')}`;
+  return `${image('ai-title.png', `Ask an AI about ${profile.name}`, share(LABEL))}${buttons.join('')}`;
 }
 
 /** An album that opens, turns its pages and closes by itself: an animated SVG, since a README runs no scripts. */
 async function events(): Promise<string> {
-  const all = profile.events as { name: string; photo: string; link: string; crop?: string }[];
+  const all = profile.events as { name: string; photo: string; link?: string; crop?: string }[];
   const [W, H] = [204, 178]; // one cover; the open book is two of them wide
   const SPINE = WIDTH / 2;
   const TOP = 6;
@@ -198,14 +221,14 @@ async function events(): Promise<string> {
     const x = left ? 14 : 16;
     c.rect(x, 26, 174, 118, '#cdbb90').rect(x + 2, 28, 170, 114, '#ffffff');
     for (const [a, b] of [[x - 2, 24], [x + 168, 24], [x - 2, 138], [x + 168, 138]] as const) c.rect(a, b, 8, 8, '#7a4a26');
-    const count = `Página ${index + 1} de ${all.length}`;
+    const count = `Page ${index + 1} of ${all.length}`;
     c.text(count, x + 174 - textWidth(count), 13, '#8d7a50');
     c.centered(fits(event.name, 174, 'an album page'), x + 87, 152, '#1c1208');
     const photo = await sharp(await readFile(path(`profile/events/${event.photo}`))).rotate().resize(162 * SCALE, 106 * SCALE, { position: event.crop ?? 'centre' }).toBuffer();
     return sharp(await c.png()).composite([{ input: photo, left: (x + 6) * SCALE, top: 32 * SCALE }]).webp({ quality: 80 }).toBuffer();
   };
   const front = leather().rect(10, 10, W - 20, 1, '#c99a3c').rect(10, H - 11, W - 20, 1, '#c99a3c').rect(10, 10, 1, H - 20, '#c99a3c').rect(W - 11, 10, 1, H - 20, '#c99a3c').rect(0, 0, 8, H, '#3d1c0c');
-  front.centered('Eventos', W / 2 + 3, 40, '#ffd970', '#2a1208', 3).centered('A jornada além do código', W / 2 + 3, 72, '#f0dcb0', '#2a1208');
+  front.centered('Events', W / 2 + 3, 40, '#ffd970', '#2a1208', 3).centered('Life beyond the code', W / 2 + 3, 72, '#f0dcb0', '#2a1208');
   const item = await texture('item/writable_book');
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
     const i = (y * 16 + x) * 4;
@@ -240,7 +263,7 @@ async function events(): Promise<string> {
   await save('album.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * 2}" height="${(H + TOP * 2) * 2}" viewBox="0 0 ${WIDTH} ${H + TOP * 2}">
 <style>.s{transform-origin:${SPINE}px 0;animation:${total.toFixed(2)}s linear infinite}.book{animation:slide ${total.toFixed(2)}s linear infinite}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g class="book">${rights.join('')}${lefts.join('')}</g></svg>\n`);
-  return image('album.svg', `Álbum de eventos: ${all.map((event) => event.name).join(', ')}`);
+  return image('album.svg', `Photo album: ${all.map((event) => event.name).join(', ')}`);
 }
 
 /** The commit-craft card is 204x86. At half size its pixels stay sharp. */
@@ -285,30 +308,32 @@ async function contacts(): Promise<string> {
   await save('wall-base.png', await base.png());
 
   const side = image('wall-side.png', '', share(LOG));
-  const card = `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="Minhas contribuições no GitHub como equipamento do Minecraft, atualizado todo dia pelo commit-craft">`;
+  const card = `<img src="./assets/commit-craft.svg" width="${share(CARD.width)}" align="top" alt="My GitHub contributions as Minecraft gear, updated every day by commit-craft">`;
   return image('wall-top.png', '') + tiles[0] + link(project, side + card + side) + tiles[1] + image('wall-base.png', '');
 }
 
 /** Everything that is not essential, behind one click. */
 function more(): string {
   const items = (record: Record<string, string>) => Object.entries(record).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
-  return details('Ver mais', [
-    '**Sobre mim**', ...profile.about.full,
-    '**Todas as ferramentas**', items(profile.moreSkills),
-    '**Posts dos eventos**', (profile.events as { name: string; link: string }[]).map((event) => `[${event.name}](${event.link})`).join(' | '),
-    '**Pergunta para outras IAs**', `\`\`\`text\n${prompt}\n\`\`\``,
-    '**Estatísticas**', `<div align="center">
-<img src="https://streak-stats.demolab.com/?user=${user}&theme=dark&date_format=j%2Fn%5B%2FY%5D&background=0D1117&hide_border=true&ring=34df8b&fire=34df8b&currStreakLabel=34df8b" width="420" alt="Sequência de contribuições no GitHub">
-<img src="https://raw.githubusercontent.com/${user}/${user}/output/snake.svg" width="800" alt="Cobrinha comendo o gráfico de contribuições">
-<br><img src="https://visitor-badge.laobi.icu/badge?page_id=victor-lis.victor-lis" alt="Contador de visitas">
+  return details('More', [
+    '**About me**', ...profile.about.full,
+    '**Full toolbox**', items(profile.moreSkills),
+    '**Events**', (profile.events as { name: string; link?: string }[]).map((event) => (event.link ? `[${event.name}](${event.link})` : event.name)).join(' | '),
+    '**Question for other AIs**', `\`\`\`text\n${prompt}\n\`\`\``,
+    '**Stats**', `<div align="center">
+<img src="https://streak-stats.demolab.com/?user=${user}&theme=dark&date_format=j%2Fn%5B%2FY%5D&background=0D1117&hide_border=true&ring=34df8b&fire=34df8b&currStreakLabel=34df8b" width="420" alt="GitHub contribution streak">
+<img src="https://raw.githubusercontent.com/${user}/${user}/output/snake.svg" width="800" alt="Snake eating the contribution graph">
+<br><img src="https://visitor-badge.laobi.icu/badge?page_id=victor-lis.victor-lis" alt="Visitor counter">
 </div>`,
   ].join('\n\n'));
 }
 
-const blocks = [await header(), await about(), await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
+const blocks = [await header(), await about(), await projects(), await trajectory(), await skills(), await events(), (await contacts()) + (await askAi())];
 const readme = [
-  '<!-- Gerado por profile/build.ts. Não edite aqui: mude profile/profile.json. Veja AGENTS.md. -->',
-  ...blocks.map((html) => `<div align="center">${html}</div>`),
+  '<!-- Generated by profile/build.ts. Do not edit: change profile/profile.json. See AGENTS.md. -->',
+  `<div align="center">${blocks[0]}</div>`,
+  profile.summary.join('\n\n'),
+  ...blocks.slice(1).map((html) => `<div align="center">${html}</div>`),
   more(),
 ].join('\n\n<br>\n\n').replace(/<br>\n\n(?=<div align="center"><img [^>]*wall-top)/, '');
 // A changed image gets a new file name. GitHub serves images by path from a cache and ignores ?v=, so only

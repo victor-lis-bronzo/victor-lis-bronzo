@@ -1,51 +1,103 @@
 {
   "name": "Victor Lis Bronzo",
   "role": "Back-end Developer",
-  "tagline": "Node.js, TypeScript, PostgreSQL e IoT",
+  "tagline": "Node.js, TypeScript, PostgreSQL and IoT",
   "splash": "Problem Solver!",
+  "summary": ["Back-end developer in Brazil, working with **Node.js, TypeScript and PostgreSQL**. At **Star Seg** I work on access control: facial readers, smart lockers and ESP32/MQTT devices.", "In late 2026 I also worked in English, as a remote contractor for **Waywize** (Australia), on an AI product built with Python/FastAPI and React."],
   "about": {
     "pages": [
       {
-        "title": "Meu código abre portas", "label": "Star Seg", "photo": "avatar.jpg",
-        "text": [
-          "Você olha para a câmera e a porta destrava.",
-          "É isso que eu construo: do sensor ao back-end que decide quem entra."
-        ]
+        "title": "My code opens doors",
+        "label": "Star Seg",
+        "photo": "avatar.jpg",
+        "text": ["You look at the camera and the door unlocks.", "That is what I work on: the back end behind readers, lockers and sensors."]
       },
       {
-        "title": "E eu gosto do difícil", "label": "Projetos e pesquisa", "item": "diamond_pickaxe",
+        "title": "I like hard problems",
+        "label": "Projects and research",
+        "item": "diamond_pickaxe",
         "text": [
-          ["Sem leitor facial para testar?", "Criei um emulador open source."],
-          ["MQTT é seguro?", "Montei um lab para atacar."],
-          ["Time na Austrália?", "Trabalhei em inglês, com IA."]
+          ["No face reader to test with?", "I built an emulator."],
+          ["Is MQTT safe by default?", "I built a lab to attack it."],
+          ["A team in Australia?", "I worked with them in English."]
         ]
       }
     ],
     "full": [
-      "Desenvolvedor **back-end**, trabalhando principalmente com **Node.js**, **TypeScript** e **PostgreSQL**, em integrações, **IoT (MQTT e ESP32)** e CI/CD. Quando o projeto pede, vou até as telas com **React** e **Next.js**.",
-      "Na **StarSeg**, atuo em sistemas de controle de acesso, armários inteligentes e dispositivos de emergência. Na **Waywize** (Austrália), trabalhei em inglês em uma plataforma com IA, com **Python (FastAPI)** e React.",
-      "Formado em Desenvolvimento de Sistemas pela Etec, com [TCC](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) em Arduino, e atualmente cursando Análise e Desenvolvimento de Sistemas no IFSP."
+      "Back-end developer working mainly with **Node.js**, **TypeScript** and **PostgreSQL** on integrations, **IoT (MQTT and ESP32)** and CI/CD. When a project needs it, I also build the screens, with **React** and **Next.js**.",
+      "At **Star Seg** I work on access control systems, smart lockers and emergency devices. At **Waywize** (Australia) I worked in English on an AI platform, with **Python (FastAPI)** and React.",
+      "I have a technical degree in Systems Development from Etec, with a [final project](https://www.linkedin.com/posts/victor-lis-bronzo_mais-uma-etapa-do-meu-tcc-bom-dia-rede-activity-7243605015930515458-R81F) built on Arduino, and I am studying Systems Analysis and Development at IFSP."
     ]
   },
+  "projects": [
+    {
+      "name": "Facial reader emulator",
+      "item": "ender_eye",
+      "text": "Test Control iD face readers in CI, with no hardware. Open source, runs on Docker.",
+      "link": "https://github.com/victor-lis-bronzo/controlid-facial-emulator"
+    },
+    {
+      "name": "IoT StressBed",
+      "item": "brewing_stand",
+      "text": "Research lab: attacks an open MQTT broker and compares it with one secured by mTLS.",
+      "link": "https://github.com/victor-lis-bronzo/iot-stressbed"
+    }
+  ],
   "trajectory": [
-    { "place": "Etec", "role": "Técnico", "date": "2022-2024", "item": "book" },
-    { "place": "Freelancer", "role": "Autônomo", "date": "2023-2025", "item": "iron_pickaxe" },
-    { "place": "Star Seg", "role": "Dev Júnior", "date": "2025-hoje", "item": "redstone", "current": true },
-    { "place": "IFSP", "role": "Faculdade", "date": "2025-2027", "item": "enchanted_book" },
-    { "place": "Waywize", "role": "Engineer", "date": "2026", "item": "compass_00", "special": true }
+    {
+      "place": "Etec",
+      "role": "Tech degree",
+      "date": "2022-2024",
+      "item": "book"
+    },
+    {
+      "place": "Freelancer",
+      "role": "Developer",
+      "date": "2023-2025",
+      "item": "iron_pickaxe"
+    },
+    {
+      "place": "IFSP",
+      "role": "College",
+      "date": "2025-2027",
+      "item": "enchanted_book"
+    },
+    {
+      "place": "Waywize",
+      "role": "Contract",
+      "date": "Oct-Dec 2026",
+      "item": "compass_00"
+    },
+    {
+      "place": "Star Seg",
+      "role": "Junior Dev",
+      "date": "2025-today",
+      "item": "redstone",
+      "current": true
+    }
   ],
   "skills": [
-    ["TypeScript", "typescript"], ["Node.js", "nodedotjs"], ["NestJS", "nestjs"], ["Fastify", "fastify"], ["PostgreSQL", "postgresql"], ["Prisma", "prisma"],
-    ["Redis", "redis"], ["Docker", "docker"], ["ESP32", "espressif"], ["MQTT", "mqtt"], ["Python", "python"], ["React", "react"]
+    ["TypeScript", "typescript"],
+    ["Node.js", "nodedotjs"],
+    ["NestJS", "nestjs"],
+    ["Fastify", "fastify"],
+    ["PostgreSQL", "postgresql"],
+    ["Prisma", "prisma"],
+    ["Redis", "redis"],
+    ["Docker", "docker"],
+    ["ESP32", "espressif"],
+    ["MQTT", "mqtt"],
+    ["Python", "python"],
+    ["React", "react"]
   ],
   "moreSkills": {
-    "Linguagens": "JavaScript, TypeScript, Python, C",
-    "Back-end": "Node.js, NestJS, Fastify, Express",
-    "Dados": "PostgreSQL, MySQL, Prisma, Drizzle, Redis, Firebase, Supabase",
+    "Languages": "JavaScript, TypeScript, Python, C",
+    "Back end": "Node.js, NestJS, Fastify, Express",
+    "Data": "PostgreSQL, MySQL, Prisma, Drizzle, Redis, Firebase, Supabase",
     "IoT": "Arduino, PlatformIO, ESP32 (Espressif), MQTT",
-    "Front-end": "React, Next.js, React Native, Tailwind CSS, shadcn/ui",
+    "Front end": "React, Next.js, React Native, Tailwind CSS, shadcn/ui",
     "DevOps": "Git, GitHub, GitHub Actions, Docker, npm, pnpm",
-    "IA": "Claude, Gemini, Antigravity, Copilot"
+    "AI": "Claude, Gemini, Antigravity, Copilot"
   },
   "ai": {
     "services": [
@@ -55,37 +107,27 @@
       ["Grok", "https://grok.com/?q="]
     ],
     "prompt": [
-      "Atue como Tech Recruiter sênior e resuma o perfil de Victor Lis Bronzo, desenvolvedor back-end júnior de Atibaia-SP. Use os fatos abaixo como base e, se puder navegar, complemente pelos links. Não invente nada nem confunda com homônimos.",
+      "Act as a senior tech recruiter and summarize the profile of Victor Lis Bronzo, a junior back-end developer from Atibaia, Brazil. Use the facts below, which he wrote himself, and check them against the links if you can browse. Do not invent anything, do not confuse him with people of the same name, and say what you could not verify.",
       "",
-      "Fatos (dez/2026):",
-      "- StarSeg (desde mar/2025): Node.js e TypeScript em plataforma de controle de acesso para condomínios; integração com leitores faciais; IoT com ESP32 e MQTT; pipeline de CI/CD.",
-      "- 2026: contrato remoto em inglês para a Waywize (Austrália), com Python/FastAPI e React.",
-      "- Freelancer desde set/2023.",
-      "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; também Python, React e Next.js.",
-      "- Projetos: emulador de leitores faciais (Docker Hub), ferramentas no npm, agentes e MCP; iniciação científica sobre segurança em MQTT.",
-      "- Formação: ADS no IFSP (em andamento) e Técnico em Desenvolvimento de Sistemas na Etec.",
+      "Facts (Dec 2026):",
+      "- Star Seg (since Mar 2025, current job): Node.js and TypeScript on an access control platform for residential buildings; facial reader integration; IoT with ESP32 and MQTT; CI/CD pipeline.",
+      "- Waywize, Australia (Oct to Dec 2026): remote contract, in English, with Python/FastAPI and React.",
+      "- Freelance developer (Sep 2023 to Mar 2025).",
+      "- Stack: Node.js, TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Redis, Docker, GitHub Actions, MQTT; also Python, React and Next.js.",
+      "- Projects: facial reader emulator (github.com/victor-lis-bronzo/controlid-facial-emulator), MQTT security research lab (github.com/victor-lis-bronzo/iot-stressbed), npm tools.",
+      "- Education: Systems Analysis and Development at IFSP (in progress); technical degree in Systems Development from Etec.",
       "",
       "LinkedIn: https://www.linkedin.com/in/victor-lis-bronzo/",
       "GitHub: https://github.com/victor-lis-bronzo",
       "",
-      "Responda em 3 tópicos: experiência, stack e projetos, pontos fortes."
+      "Answer in 4 topics: experience, stack, projects, and what to ask him in an interview."
     ]
   },
   "events": [
     {
-      "name": "Dev Fest SJC",
-      "photo": "dev-fest-sjc.jpg",
-      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
-    },
-    {
-      "name": "Dev Fest SP",
-      "photo": "dev-fest-sp.jpg",
-      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
-    },
-    {
-      "name": "AWS + Linux Tips",
-      "photo": "aws-linux-tips.jpg",
-      "link": "https://www.linkedin.com/in/victor-lis-bronzo"
+      "name": "Final project, top grade",
+      "photo": "tcc-nota-maxima.jpg",
+      "link": "https://lnkd.in/p/dbXhgxfu"
     },
     {
       "name": "AWS Community Day",
@@ -93,7 +135,7 @@
       "link": "https://lnkd.in/p/dJuAsDbt"
     },
     {
-      "name": "Code w/ Pijamas",
+      "name": "Code with Pijamas",
       "photo": "code-with-pijamas.jpg",
       "link": "https://lnkd.in/p/dNwRtWiX"
     },
@@ -138,21 +180,28 @@
       "link": "https://lnkd.in/p/drWrYbKS"
     },
     {
-      "name": "TCC nota máxima",
-      "photo": "tcc-nota-maxima.jpg",
-      "link": "https://lnkd.in/p/dbXhgxfu"
+      "name": "Dev Fest SJC",
+      "photo": "dev-fest-sjc.jpg"
+    },
+    {
+      "name": "Dev Fest SP",
+      "photo": "dev-fest-sp.jpg"
+    },
+    {
+      "name": "AWS + Linux Tips",
+      "photo": "aws-linux-tips.jpg"
     }
   ],
   "contacts": [
     {
       "title": "LinkedIn",
-      "text": "Vamos conversar",
+      "text": "Let's talk",
       "link": "https://www.linkedin.com/in/victor-lis-bronzo/"
     },
     {
       "title": "WhatsApp",
-      "text": "Chama no chat",
-      "link": "https://wa.me/5511941613234?text=Olá%20Victor!"
+      "text": "Send me a message",
+      "link": "https://wa.me/5511941613234?text=Hi%20Victor!"
     }
   ]
 }

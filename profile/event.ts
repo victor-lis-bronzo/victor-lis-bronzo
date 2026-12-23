@@ -3,7 +3,7 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const [name, photo, link] = process.argv.slice(2);
-if (!name || !photo || !/^https?:\/\//.test(link ?? '')) throw new Error('Usage: npm run event -- "Name" photo.jpg https://link');
+if (!name || !photo || (link && !/^https?:\/\//.test(link))) throw new Error('Usage: npm run event -- "Name" photo.jpg [https://link]');
 const base = new URL('./', import.meta.url);
 const slug = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let file = `${slug}.jpg`;
